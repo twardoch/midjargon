@@ -9,6 +9,7 @@ this_file: LOG.md
 Priority 0: Critical Model Fixes
 
 1. Model validation issues:
+
    - ✅ Image reference validation fixed
      - Added proper URL validation
      - Fixed input type handling for image_prompts
@@ -20,7 +21,8 @@ Priority 0: Critical Model Fixes
      - ✅ Fixed missing attribute access
      - ❌ Some validation rules still broken
 
-2. Test suite:
+1. Test suite:
+
    - ✅ 17 tests passing
    - ❌ 74 tests failing
    - Main failure categories:
@@ -28,7 +30,8 @@ Priority 0: Critical Model Fixes
      - CLI implementation
      - Permutation handling
 
-3. Next steps:
+1. Next steps:
+
    - [ ] Fix parameter conversion issues
    - [ ] Fix CLI implementation
    - [ ] Fix permutation handling
@@ -36,6 +39,7 @@ Priority 0: Critical Model Fixes
 ### Recent Changes
 
 1. Model Implementation [🚧]
+
    - ✅ Updated model validator syntax to Pydantic v2
    - ✅ Added missing methods:
      - to_string()
@@ -50,7 +54,8 @@ Priority 0: Critical Model Fixes
      - ✅ Fixed parameter validation rules
      - ❌ Parameter conversion issues persist
 
-2. Parser Implementation [🚧]
+1. Parser Implementation [🚧]
+
    - ✅ Fixed image URL handling:
      - Added URL validation
      - Added string to HttpUrl conversion
@@ -63,7 +68,8 @@ Priority 0: Critical Model Fixes
      - ✅ Fixed basic parameter handling
      - ❌ Complex parameters still problematic
 
-3. Test Analysis [✅]
+1. Test Analysis [✅]
+
    - ✅ Ran full test suite
    - ✅ Analyzed test failures
    - ✅ Identified remaining issues:
@@ -75,18 +81,21 @@ Priority 0: Critical Model Fixes
 ### Next Steps
 
 1. Fix Parameter Conversion
+
    - Numeric parameter conversion
    - Flag parameter handling
    - Reference parameter parsing
    - Aspect ratio handling
 
-2. Fix CLI Implementation
+1. Fix CLI Implementation
+
    - JSON output formatting
    - Command implementations
    - Parameter handling
    - Output formatting
 
-3. Fix Permutation Handling
+1. Fix Permutation Handling
+
    - Weighted prompt handling
    - Nested permutation groups
    - Whitespace handling
@@ -95,17 +104,20 @@ Priority 0: Critical Model Fixes
 ### Remaining Issues
 
 1. Parser Implementation [🚧]
+
    - ✅ Image URL handling complete
    - 🚧 Parameter extraction in progress
    - ❌ Model instantiation incomplete
 
-2. CLI Implementation [❌]
+1. CLI Implementation [❌]
+
    - ❌ JSON output formatting
    - ❌ Command implementations
    - ❌ Parameter handling
    - ❌ Output formatting
 
-3. Test Suite [🚧]
+1. Test Suite [🚧]
+
    - ✅ Identified failing tests
    - ✅ Analyzed failure patterns
    - ❌ 74 tests still failing
@@ -114,6 +126,7 @@ Priority 0: Critical Model Fixes
 ### Dependencies Status [✅]
 
 All core dependencies functional:
+
 - pydantic>=2.0.0
 - rich>=13.0.0
 - fire>=0.5.0
@@ -123,24 +136,28 @@ All core dependencies functional:
 ### Development Guidelines Status
 
 1. Type Safety [🚧]
+
    - ✅ Fixed model validation syntax
    - ✅ Fixed image reference validation
    - 🚧 Improving parameter validation
    - [ ] Planning remaining fixes
 
-2. Code Quality [🚧]
+1. Code Quality [🚧]
+
    - ✅ Fixed validator implementations
    - 🚧 Improving parser implementation
    - ❌ CLI implementation needs work
    - [ ] Planning improvements
 
-3. Testing [🚧]
+1. Testing [🚧]
+
    - ✅ Test suite running
    - ✅ Test failures analyzed
    - ❌ 74 tests failing
    - ✅ Updated fix plan
 
-4. Documentation [🚧]
+1. Documentation [🚧]
+
    - ✅ Updated model documentation
    - ❌ CLI documentation incomplete
    - ❌ Parameter documentation missing

@@ -5,8 +5,8 @@ _2025-02-06 by Adam Twardoch, not affiliated with Midjourney_
 Midjourney prompts use structured syntax to generate images. A prompt contains three sections in order:
 
 1. **Image Reference** (optional)
-2. **Text Description** (required if no image provided)
-3. **Parameters** (optional)
+1. **Text Description** (required if no image provided)
+1. **Parameters** (optional)
 
 Each section has specific syntax requirements. Advanced features like multi-prompts, permutations, personalization, and style references are part of the text description or parameters.
 
@@ -21,7 +21,7 @@ Parameters modify image generation and appear at the end of the prompt. They sta
 
 Terms following a parameter are treated as arguments. If a parameter is immediately followed by another parameter, it acts as a boolean flag.
 
----
+______________________________________________________________________
 
 ## Model Selection
 
@@ -194,10 +194,13 @@ References personalized style profiles or moodboards.
 Controls degree of personalization influence:
 
 - With persona code: pulls toward that persona
+
 - With `--p` but no code: pulls toward your profile
+
 - Without `--p`: pulls toward model's general aesthetic
 
 - Range: `0` to `1000` (integer)
+
 - Default: `100`
 
 Value `0` minimizes personalization. Use `--style raw` with low `--s` for purer personalization.
@@ -285,7 +288,7 @@ Creates seamlessly tileable images.
 --tile
 ```
 
----
+______________________________________________________________________
 
 ## Concept Weighting
 
@@ -312,7 +315,7 @@ portrait ::1.5 dramatic lighting ::1 dark background ::0.8
 still life painting ::1 fruit ::-0.5
 ```
 
----
+______________________________________________________________________
 
 ## Variation Controls
 
@@ -350,7 +353,7 @@ Introduces unconventional aesthetics.
 --weird 1000
 ```
 
----
+______________________________________________________________________
 
 ## Generation Process
 
@@ -514,7 +517,7 @@ Stops generation at specified completion percentage.
 --stop 80
 ```
 
----
+______________________________________________________________________
 
 ## Summary
 
@@ -577,7 +580,7 @@ Stops generation at specified completion percentage.
 /imagine prompt: A futuristic landscape at dusk --ar 21:9 --stylize 300 --chaos 50 --seed 987654321 --no buildings, cars --turbo
 ```
 
----
+______________________________________________________________________
 
 ## Notes for parser implementers
 

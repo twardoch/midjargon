@@ -1,44 +1,43 @@
 # Future refactoring
 
-
 ## Gemini Flash Think
 
 Hello, I’m Claude 3 Haiku.
 
 The current parser code in `midjargon` is structured into several modules, each handling a specific part of the prompt parsing process:
 
-*   **`src/midjargon/core/input.py`**: Handles initial input and permutation expansion.
-*   **`src/midjargon/core/permutations.py`**: Implements the logic for expanding permutation expressions `{option1, option2}`. It uses string manipulation and recursion to generate all combinations.
-*   **`src/midjargon/core/parameters.py`**:  Parses parameters from the prompt string (e.g., `--ar 16:9 --stylize 100`). It handles parameter names, values, shorthand parameters, and some basic validation.
-*   **`src/midjargon/core/parser.py`**:  The main parser that ties everything together. It splits the prompt into image URLs, text, and parameters, and then uses `parse_parameters` to handle the parameter string. It outputs a generic `MidjargonDict`.
-*   **`src/midjargon/engines/midjourney/parser.py`**:  Takes the `MidjargonDict` and validates and transforms it into a `MidjourneyPrompt` Pydantic model. This is where Midjourney-specific logic and validation reside.
-*   **`src/midjargon/engines/midjourney/models.py`**: Defines the Pydantic models (`ImagePrompt`, `MidjourneyPrompt`) that represent a validated Midjourney prompt.
+- **`src/midjargon/core/input.py`**: Handles initial input and permutation expansion.
+- **`src/midjargon/core/permutations.py`**: Implements the logic for expanding permutation expressions `{option1, option2}`. It uses string manipulation and recursion to generate all combinations.
+- **`src/midjargon/core/parameters.py`**: Parses parameters from the prompt string (e.g., `--ar 16:9 --stylize 100`). It handles parameter names, values, shorthand parameters, and some basic validation.
+- **`src/midjargon/core/parser.py`**: The main parser that ties everything together. It splits the prompt into image URLs, text, and parameters, and then uses `parse_parameters` to handle the parameter string. It outputs a generic `MidjargonDict`.
+- **`src/midjargon/engines/midjourney/parser.py`**: Takes the `MidjargonDict` and validates and transforms it into a `MidjourneyPrompt` Pydantic model. This is where Midjourney-specific logic and validation reside.
+- **`src/midjargon/engines/midjourney/models.py`**: Defines the Pydantic models (`ImagePrompt`, `MidjourneyPrompt`) that represent a validated Midjourney prompt.
 
 **Analysis of the Current Code and Potential Issues:**
 
-1.  **String Manipulation Heavy:** The permutation expansion and parameter parsing heavily rely on string manipulation (splitting, joining, iterating through characters). While functional, this can become less readable and potentially less efficient for very complex prompts with deep nesting and numerous permutations.
+1. **String Manipulation Heavy:** The permutation expansion and parameter parsing heavily rely on string manipulation (splitting, joining, iterating through characters). While functional, this can become less readable and potentially less efficient for very complex prompts with deep nesting and numerous permutations.
 
-2.  **Iterative and Recursive Permutation Expansion:** The `expand_text` function in `permutations.py` appears to be iterative with recursion for nested permutations. While it works, a more purely iterative approach might be slightly easier to follow and potentially optimize.
+1. **Iterative and Recursive Permutation Expansion:** The `expand_text` function in `permutations.py` appears to be iterative with recursion for nested permutations. While it works, a more purely iterative approach might be slightly easier to follow and potentially optimize.
 
-3.  **Parameter Parsing Logic in `core` and `engine`:** Parameter parsing is split between `core/parameters.py` (basic parsing and shorthand expansion) and `engines/midjourney/parser.py` (Midjourney-specific validation and transformation). This separation is good for modularity, but it adds complexity to the overall flow.
+1. **Parameter Parsing Logic in `core` and `engine`:** Parameter parsing is split between `core/parameters.py` (basic parsing and shorthand expansion) and `engines/midjourney/parser.py` (Midjourney-specific validation and transformation). This separation is good for modularity, but it adds complexity to the overall flow.
 
-4.  **Dictionary-based Intermediate Representation:**  `MidjargonDict` acts as an intermediate representation. While flexible, it is less type-safe than directly working with Pydantic models throughout the parsing process.
+1. **Dictionary-based Intermediate Representation:** `MidjargonDict` acts as an intermediate representation. While flexible, it is less type-safe than directly working with Pydantic models throughout the parsing process.
 
-5.  **Error Handling with `SystemExit` in `test_parameters.py`**: Using `SystemExit` in tests is not ideal. Tests should ideally raise exceptions that can be caught and asserted within the testing framework. (This is a minor point, but good practice for testing).
+1. **Error Handling with `SystemExit` in `test_parameters.py`**: Using `SystemExit` in tests is not ideal. Tests should ideally raise exceptions that can be caught and asserted within the testing framework. (This is a minor point, but good practice for testing).
 
 **Alternative Python-based Methods for Cleaner and Efficient Parsing:**
 
 To improve the code, we can consider the following approaches:
 
-1.  **Leveraging Python's `ast` module for Permutation Parsing:** Instead of manual string parsing for permutations, we could explore using Python's `ast` (Abstract Syntax Tree) module to parse the permutation expressions. This might be overkill for simple `{}` syntax, but it could provide a more robust and potentially more efficient way to handle complex nested structures, if the syntax were to become more sophisticated in the future. For the current level of complexity, using a dedicated parser generator library might be more suitable if aiming for a more formal parsing approach.
+1. **Leveraging Python's `ast` module for Permutation Parsing:** Instead of manual string parsing for permutations, we could explore using Python's `ast` (Abstract Syntax Tree) module to parse the permutation expressions. This might be overkill for simple `{}` syntax, but it could provide a more robust and potentially more efficient way to handle complex nested structures, if the syntax were to become more sophisticated in the future. For the current level of complexity, using a dedicated parser generator library might be more suitable if aiming for a more formal parsing approach.
 
-2.  **Using Regular Expressions more effectively for Parameter Parsing:** While the current code uses string splitting, regular expressions could be used more strategically to parse parameters. This can make the parameter extraction and value separation more concise and potentially faster, especially when dealing with different parameter value formats (quoted strings, lists, etc.).
+1. **Using Regular Expressions more effectively for Parameter Parsing:** While the current code uses string splitting, regular expressions could be used more strategically to parse parameters. This can make the parameter extraction and value separation more concise and potentially faster, especially when dealing with different parameter value formats (quoted strings, lists, etc.).
 
-3.  **Directly working with Pydantic Models during Parsing:** Instead of creating a `MidjargonDict` and then converting to `MidjourneyPrompt`, we could aim to parse directly into the Pydantic models. This would improve type safety and potentially streamline the data flow, reducing intermediate data structures. We can still maintain modularity by having separate parsing functions for different parts of the prompt, but they would directly populate the model fields.
+1. **Directly working with Pydantic Models during Parsing:** Instead of creating a `MidjargonDict` and then converting to `MidjourneyPrompt`, we could aim to parse directly into the Pydantic models. This would improve type safety and potentially streamline the data flow, reducing intermediate data structures. We can still maintain modularity by having separate parsing functions for different parts of the prompt, but they would directly populate the model fields.
 
-4.  **Iterative Permutation Expansion with Generators:**  For permutation expansion, we can use generators to yield each permutation variation one at a time. This can be more memory-efficient, especially for prompts that expand to a very large number of variations.
+1. **Iterative Permutation Expansion with Generators:** For permutation expansion, we can use generators to yield each permutation variation one at a time. This can be more memory-efficient, especially for prompts that expand to a very large number of variations.
 
-5.  **Data-Driven Parameter Validation:**  Instead of hardcoding validation rules in the `MidjourneyParser`, we could make the validation data-driven. We could define parameter types, ranges, and allowed values in a data structure (e.g., a dictionary or JSON file), and then use this data to dynamically validate the parameters. This would make it easier to extend and maintain the parser as new Midjourney parameters are introduced.
+1. **Data-Driven Parameter Validation:** Instead of hardcoding validation rules in the `MidjourneyParser`, we could make the validation data-driven. We could define parameter types, ranges, and allowed values in a data structure (e.g., a dictionary or JSON file), and then use this data to dynamically validate the parameters. This would make it easier to extend and maintain the parser as new Midjourney parameters are introduced.
 
 **Skeleton Code demonstrating some of these ideas (focusing on parameter parsing and direct model population):**
 
@@ -140,30 +139,31 @@ print(midjourney_prompt)
 
 **Review, Analysis & Improvement of Skeleton Code:**
 
-1.  **Regex for Parameter Splitting:** The `re.split(r'\s--(?=[^\s])', ...)` in `_split_text_and_params` attempts to split at `--` only when it's preceded by whitespace and followed by a non-whitespace character. This is a starting point but needs careful testing to ensure it handles various prompt formats correctly, including cases where `--` might be part of the text description (though less common in Midjourney prompts).  A more robust approach might involve iterating through the text and identifying parameter blocks based on `--` delimiters.
+1. **Regex for Parameter Splitting:** The `re.split(r'\s--(?=[^\s])', ...)` in `_split_text_and_params` attempts to split at `--` only when it's preceded by whitespace and followed by a non-whitespace character. This is a starting point but needs careful testing to ensure it handles various prompt formats correctly, including cases where `--` might be part of the text description (though less common in Midjourney prompts). A more robust approach might involve iterating through the text and identifying parameter blocks based on `--` delimiters.
 
-2.  **Parameter Value Extraction Regex (`_parse_parameters`):** The `param_regex = re.compile(r'--(\w+)\s*([^\s--]+)?')` is a basic example and likely needs improvement to handle:
-    *   Quoted parameter values (e.g., `--style "raw photo"`).
-    *   Comma-separated values (e.g., `--no trees,cars`).
-    *   Parameters without values (flag parameters like `--tile`).
-    *   Parameters where the value itself might contain dashes (though less common, needs consideration).
-    *   Potentially, different separators between parameters (though space is standard).
+1. **Parameter Value Extraction Regex (`_parse_parameters`):** The `param_regex = re.compile(r'--(\w+)\s*([^\s--]+)?')` is a basic example and likely needs improvement to handle:
 
-3.  **Direct Model Population:** The skeleton aims to directly create `ImagePrompt` models in `_split_image_urls_and_text` and populate `MidjourneyPrompt` fields in `_parse_parameters`. This is a good direction for type safety.
+   - Quoted parameter values (e.g., `--style "raw photo"`).
+   - Comma-separated values (e.g., `--no trees,cars`).
+   - Parameters without values (flag parameters like `--tile`).
+   - Parameters where the value itself might contain dashes (though less common, needs consideration).
+   - Potentially, different separators between parameters (though space is standard).
 
-4.  **Normalization Function (`_normalize_parameter_name`):**  The `_normalize_parameter_name` is a good idea to centralize shorthand expansion. This can be expanded to handle more complex normalization or even validation logic if needed.
+1. **Direct Model Population:** The skeleton aims to directly create `ImagePrompt` models in `_split_image_urls_and_text` and populate `MidjourneyPrompt` fields in `_parse_parameters`. This is a good direction for type safety.
 
-5.  **Error Handling (ValidationError):**  Catching `ValidationError` from Pydantic is important for providing user-friendly error messages. The skeleton code includes a basic `try...except` block, which can be enhanced to provide more specific error messages based on the `e.errors()` output from Pydantic.
+1. **Normalization Function (`_normalize_parameter_name`):** The `_normalize_parameter_name` is a good idea to centralize shorthand expansion. This can be expanded to handle more complex normalization or even validation logic if needed.
+
+1. **Error Handling (ValidationError):** Catching `ValidationError` from Pydantic is important for providing user-friendly error messages. The skeleton code includes a basic `try...except` block, which can be enhanced to provide more specific error messages based on the `e.errors()` output from Pydantic.
 
 **Further Improvements and Considerations:**
 
-*   **More Sophisticated Permutation Handling:** For cleaner permutation expansion, consider using a parser combinator library (like `parsy` or `lark`, although `lark` might be heavier for this task) or a dedicated string parsing library. This would make the permutation logic more declarative and potentially easier to maintain and extend. However, for the current complexity, a well-structured iterative or recursive function might still be sufficient and more performant than introducing a heavy parsing library.
+- **More Sophisticated Permutation Handling:** For cleaner permutation expansion, consider using a parser combinator library (like `parsy` or `lark`, although `lark` might be heavier for this task) or a dedicated string parsing library. This would make the permutation logic more declarative and potentially easier to maintain and extend. However, for the current complexity, a well-structured iterative or recursive function might still be sufficient and more performant than introducing a heavy parsing library.
 
-*   **Data-Driven Parameter Validation:** Implement the data-driven validation approach. Create a data structure (e.g., a JSON or YAML file, or even Python dictionaries) that defines parameters, their types, valid ranges, allowed values, and shorthand mappings. Load this data and use it to dynamically validate and process parameters in `_parse_parameters` and the `MidjourneyPrompt` model validators. This makes the parser more configurable and easier to adapt to changes in Midjourney's parameter set.
+- **Data-Driven Parameter Validation:** Implement the data-driven validation approach. Create a data structure (e.g., a JSON or YAML file, or even Python dictionaries) that defines parameters, their types, valid ranges, allowed values, and shorthand mappings. Load this data and use it to dynamically validate and process parameters in `_parse_parameters` and the `MidjourneyPrompt` model validators. This makes the parser more configurable and easier to adapt to changes in Midjourney's parameter set.
 
-*   **Generator for Permutations:**  Implement the permutation expansion as a generator function to improve memory efficiency, especially for large permutation sets.
+- **Generator for Permutations:** Implement the permutation expansion as a generator function to improve memory efficiency, especially for large permutation sets.
 
-*   **Comprehensive Testing:**  Develop a more extensive test suite to cover various prompt formats, parameter combinations, edge cases, and error conditions. This is crucial to ensure the robustness of the parser.
+- **Comprehensive Testing:** Develop a more extensive test suite to cover various prompt formats, parameter combinations, edge cases, and error conditions. This is crucial to ensure the robustness of the parser.
 
 By incorporating these alternative methods and iteratively refining the code, the `midjargon` parser can become cleaner, more efficient, and more maintainable while remaining readable and Pythonic. The key is to balance readability and performance, choosing the right tools and techniques for each part of the parsing process.
 
@@ -176,6 +176,7 @@ Hello! I see you'd like me to analyze the parser code and suggest cleaner and mo
 Let me analyze the code structure and suggest some improvements. Here's my thinking:
 
 1. Core Architecture Issues:
+
 - The current parser uses a multi-stage approach that's somewhat complex
 - There's tight coupling between the parser and parameter handling
 - Error handling is scattered across multiple modules
@@ -183,6 +184,7 @@ Let me analyze the code structure and suggest some improvements. Here's my think
 - The permutation handling is overly complex
 
 2. Main Areas for Improvement:
+
 - Introduce a proper Parser interface using abstract base classes
 - Use more dataclasses/Pydantic models for type safety
 - Implement a proper tokenizer/lexer stage
@@ -423,27 +425,32 @@ def parse_prompt(text: str) -> ParsedPrompt:
 Key improvements in this design:
 
 1. Clear Separation of Concerns:
+
 - Tokenizer handles lexical analysis
 - Parser focuses on structural analysis
 - Clear interfaces between components
 - Type-safe data structures
 
 2. Better Error Handling:
+
 - Custom exception hierarchy
 - Specific error types for different stages
 - Better error context and reporting
 
 3. More Efficient Permutation Handling:
+
 - Token-based approach avoids string manipulation
 - Single-pass permutation expansion
 - Memory-efficient iterator patterns
 
 4. Improved Type Safety:
+
 - Use of dataclasses and type hints
 - Generic parser interface
 - Clear data structures for components
 
 5. More Maintainable:
+
 - Clear abstraction boundaries
 - Easier to test individual components
 - More extensible for new features
@@ -456,30 +463,34 @@ Hello, I’m ChatGPT v4.0
 
 Below is an outline of a more streamlined approach to parsing and validating these Midjourney-like prompts. I’ll first give a **high-level overview** of the idea, then **show a skeleton**, then **review and refine** the approach.
 
----
+______________________________________________________________________
 
 ### 1. High-Level Overview
 
-1. **Separate Concerns Clearly**:  
-   - **Permutation Expansion**: Expand `{red, blue}` blocks first (into multiple prompt strings).  
-   - **URL/Image Extraction**: Capture all image-like tokens at the start (or anywhere you choose) into a list.  
-   - **Parameter Extraction**: Gather all `--param value` pairs.  
+1. **Separate Concerns Clearly**:
+
+   - **Permutation Expansion**: Expand `{red, blue}` blocks first (into multiple prompt strings).
+   - **URL/Image Extraction**: Capture all image-like tokens at the start (or anywhere you choose) into a list.
+   - **Parameter Extraction**: Gather all `--param value` pairs.
    - **Prompt Text**: Whatever remains after images and parameters is the text.
 
-2. **Rely on Declarative Structures** (e.g., Python dataclasses or Pydantic models) to:
+1. **Rely on Declarative Structures** (e.g., Python dataclasses or Pydantic models) to:
+
    - Convert the extracted data into typed fields (for example, `ar` → `(width, height)`).
    - Validate ranges or enumerations (`--v 5`, `--niji 6`).
 
-3. **Use Python Built-ins**:
+1. **Use Python Built-ins**:
+
    - **Split** or **regex** for scanning parameters.
    - **`shlex`** module or something similar to handle shell-like tokens (optional).
    - **`dataclasses.replace`** or Pydantic’s `.copy(update=...)` for reusing partial parse results if needed.
 
-4. **Minimize Passing Large Dictionaries** around. Instead:
+1. **Minimize Passing Large Dictionaries** around. Instead:
+
    - Convert extracted data directly into structured objects.
    - This reduces the risk of “mystery keys” floating around at each step.
 
----
+______________________________________________________________________
 
 ### 2. Skeleton Code (Conceptual)
 
@@ -614,34 +625,36 @@ def looks_like_image_url(token: str) -> bool:
 
 #### Explanation
 
-1. **`parse_prompt`**: Splits the raw prompt into tokens, extracts image URLs, text, and parameters in a single pass.  
-2. **`build_parameters`**: Converts `(name, value)` pairs into the correct fields in a `MidjargonParameters` dataclass.  
-3. **`_validate_params`**: Houses numeric range validations in a separate function, making the main logic cleaner.  
-4. **`looks_like_image_url`**: A small helper to decide if a token is an image URL.  
+1. **`parse_prompt`**: Splits the raw prompt into tokens, extracts image URLs, text, and parameters in a single pass.
+1. **`build_parameters`**: Converts `(name, value)` pairs into the correct fields in a `MidjargonParameters` dataclass.
+1. **`_validate_params`**: Houses numeric range validations in a separate function, making the main logic cleaner.
+1. **`looks_like_image_url`**: A small helper to decide if a token is an image URL.
 
----
+______________________________________________________________________
 
 ### 3. Review & Analysis
 
 - **Pros**:
-  - **Readability**: Each function has a single, clear responsibility.  
-  - **Less Indirection**: We move from raw tokens → typed fields in fewer steps.  
-  - **Easier Maintenance**: Using dataclasses ensures clarity about what parameters exist, plus default values.  
+
+  - **Readability**: Each function has a single, clear responsibility.
+  - **Less Indirection**: We move from raw tokens → typed fields in fewer steps.
+  - **Easier Maintenance**: Using dataclasses ensures clarity about what parameters exist, plus default values.
   - **Testing**: The flow is straightforward to test with unit tests for each function.
 
 - **Potential Gaps**:
-  - We’re only handling a single prompt with no `{...}` permutations in `parse_prompt`. We’d want a separate function to do permutations first and generate multiple calls to `parse_prompt`.  
-  - We assume a simplistic “image at start” rule. If your real code allows images in the middle, you’d need a different approach.  
-  - No advanced tokenization (e.g., handling quoted strings with spaces). A real-world approach might require `shlex` or a small parser.  
+
+  - We’re only handling a single prompt with no `{...}` permutations in `parse_prompt`. We’d want a separate function to do permutations first and generate multiple calls to `parse_prompt`.
+  - We assume a simplistic “image at start” rule. If your real code allows images in the middle, you’d need a different approach.
+  - No advanced tokenization (e.g., handling quoted strings with spaces). A real-world approach might require `shlex` or a small parser.
 
 #### Possible Improvements
 
-1. **Handle Quoted Values**: Use `shlex.split` or a regular expression to robustly handle values containing spaces or special characters.  
-2. **Better URL Checking**: Use a library or a more thorough regex if needed.  
-3. **Advanced Validation**: If parameters have complex constraints or cross-dependencies, integrate a Pydantic model with custom validators.  
-4. **Permutation Support**: Create a small function (like `expand_permutations(raw_prompt: str) -> List[str]`) to handle the curly-brace expansions before passing each final string to `parse_prompt`.
+1. **Handle Quoted Values**: Use `shlex.split` or a regular expression to robustly handle values containing spaces or special characters.
+1. **Better URL Checking**: Use a library or a more thorough regex if needed.
+1. **Advanced Validation**: If parameters have complex constraints or cross-dependencies, integrate a Pydantic model with custom validators.
+1. **Permutation Support**: Create a small function (like `expand_permutations(raw_prompt: str) -> List[str]`) to handle the curly-brace expansions before passing each final string to `parse_prompt`.
 
----
+______________________________________________________________________
 
 ### Summary
 
@@ -655,16 +668,16 @@ Here's a detailed breakdown of my thinking, the proposed alternative implementat
 
 **Core Issues and Objectives**
 
-The existing code relies heavily on string manipulation, regular expressions, and manual parsing logic, particularly in `src/midjargon/core/parser.py`, `src/midjargon/core/parameters.py` and  `src/midjargon/core/permutations.py`, and the engine-specific implementations (`src/midjargon/engines/midjourney/*`). This approach can become complex, error-prone, and difficult to maintain as the prompt syntax evolves.  The goal is to create a more robust, readable, and maintainable solution using Python's strengths.
+The existing code relies heavily on string manipulation, regular expressions, and manual parsing logic, particularly in `src/midjargon/core/parser.py`, `src/midjargon/core/parameters.py` and `src/midjargon/core/permutations.py`, and the engine-specific implementations (`src/midjargon/engines/midjourney/*`). This approach can become complex, error-prone, and difficult to maintain as the prompt syntax evolves. The goal is to create a more robust, readable, and maintainable solution using Python's strengths.
 
 The interplay between models is also a bit convoluted. `parse_midjargon_prompt_to_dict` produces a flat dictionary, which the engine-specific parser then has to re-interpret. This two-stage process is less efficient than a direct, type-safe parsing into the final model.
 
-**Proposed Approach:  Leverage Pydantic and a Recursive Descent Parser**
+**Proposed Approach: Leverage Pydantic and a Recursive Descent Parser**
 
 The cleaner and more efficient approach involves two main components:
 
-1.  **Pydantic Models for Structure:** Define Pydantic models to represent the structure of a Midjourney prompt *directly*. This leverages Pydantic's built-in validation and type handling, avoiding manual checks and conversions.  We already use Pydantic, but the structure could be much improved.
-2.  **Recursive Descent Parser:** Implement a recursive descent parser, which is a top-down parsing technique well-suited for context-free grammars (like the Midjargon prompt syntax).  This offers much better structure and readability compared to the current iterative approach.
+1. **Pydantic Models for Structure:** Define Pydantic models to represent the structure of a Midjourney prompt *directly*. This leverages Pydantic's built-in validation and type handling, avoiding manual checks and conversions. We already use Pydantic, but the structure could be much improved.
+1. **Recursive Descent Parser:** Implement a recursive descent parser, which is a top-down parsing technique well-suited for context-free grammars (like the Midjargon prompt syntax). This offers much better structure and readability compared to the current iterative approach.
 
 This approach eliminates the need for the intermediate `MidjargonDict` and the two-stage parsing process, streamlining the entire flow.
 
@@ -1043,35 +1056,36 @@ print(parsed_prompt.model_dump_json(indent=2))
 
 **Review, Analysis, and Improvement**
 
-1.  **Clarity and Readability:** The code is significantly clearer.  The Pydantic models define the expected structure, and the recursive descent parser follows the grammar logically.  Each parsing function (`parse_prompt_part`, `parse_parameter`, etc.) has a specific responsibility.
+1. **Clarity and Readability:** The code is significantly clearer. The Pydantic models define the expected structure, and the recursive descent parser follows the grammar logically. Each parsing function (`parse_prompt_part`, `parse_parameter`, etc.) has a specific responsibility.
 
-2.  **Maintainability:** Adding new parameters or prompt features becomes much easier.  You'd add a new field to the appropriate Pydantic model and a corresponding `parse_...` method in the parser.
+1. **Maintainability:** Adding new parameters or prompt features becomes much easier. You'd add a new field to the appropriate Pydantic model and a corresponding `parse_...` method in the parser.
 
-3.  **Robustness:** Pydantic handles type validation and range constraints automatically.  The parser structure itself makes it less likely to miss edge cases.
+1. **Robustness:** Pydantic handles type validation and range constraints automatically. The parser structure itself makes it less likely to miss edge cases.
 
-4.  **Efficiency:** While a full implementation is needed for precise benchmarking, this approach is likely to be more efficient.  It avoids repeated string splitting and dictionary lookups.  The direct parsing into the final model eliminates the intermediate dictionary stage.
+1. **Efficiency:** While a full implementation is needed for precise benchmarking, this approach is likely to be more efficient. It avoids repeated string splitting and dictionary lookups. The direct parsing into the final model eliminates the intermediate dictionary stage.
 
-5.  **Type Safety:** The entire process is now type-safe, thanks to Pydantic and the parser's structure.
+1. **Type Safety:** The entire process is now type-safe, thanks to Pydantic and the parser's structure.
 
 **Iterative Improvements (Beyond the Skeleton)**
 
-*   **Error Handling:** The skeleton code includes basic error handling (e.g., `ValueError` for invalid aspect ratios), but this should be expanded.  The parser should provide informative error messages, indicating the location and nature of the parsing error.  A custom exception hierarchy could be beneficial.
+- **Error Handling:** The skeleton code includes basic error handling (e.g., `ValueError` for invalid aspect ratios), but this should be expanded. The parser should provide informative error messages, indicating the location and nature of the parsing error. A custom exception hierarchy could be beneficial.
 
-*   **Tokenization:** The `tokenize` function needs improvement. Instead of a simple `split()`, it should handle:
-    *   Keeping `--` and `::` together.
-    *   Handling quoted strings (for parameters like `--style "raw photo"`).
-    *    Correctly splitting around commas and curly braces, except when escaped.
-    * Use of RegEx here can be optimized
+- **Tokenization:** The `tokenize` function needs improvement. Instead of a simple `split()`, it should handle:
 
-*  **Permutations as a separate concern**: The `expand_midjargon_input` function should still exist, and use the `expand_text` function. But it should happen *before* parsing. The parser should not handle permutations.
+  - Keeping `--` and `::` together.
+  - Handling quoted strings (for parameters like `--style "raw photo"`).
+  - Correctly splitting around commas and curly braces, except when escaped.
+  - Use of RegEx here can be optimized
 
-*   **Parameter Value Parsing:** The `parse_parameter` method needs to handle the different parameter types (numeric, string, version, style, etc.) more robustly.  It can use a dictionary to map parameter names to parsing functions.
+- **Permutations as a separate concern**: The `expand_midjargon_input` function should still exist, and use the `expand_text` function. But it should happen *before* parsing. The parser should not handle permutations.
 
-*   **Complete Grammar Coverage:**  The skeleton doesn't cover *all* aspects of the Midjourney prompt syntax (e.g., multi-prompts with `::`). The parser needs to be extended to handle these features.
+- **Parameter Value Parsing:** The `parse_parameter` method needs to handle the different parameter types (numeric, string, version, style, etc.) more robustly. It can use a dictionary to map parameter names to parsing functions.
 
-*  **Testing:** The test suite should be expanded considerably to cover all the new parsing logic and error cases.
+- **Complete Grammar Coverage:** The skeleton doesn't cover *all* aspects of the Midjourney prompt syntax (e.g., multi-prompts with `::`). The parser needs to be extended to handle these features.
 
-* **Abstract Base Class for Engines.** The `EngineParser` should have a `parse_string` method, instead of relying only on `parse_dict`.
+- **Testing:** The test suite should be expanded considerably to cover all the new parsing logic and error cases.
+
+- **Abstract Base Class for Engines.** The `EngineParser` should have a `parse_string` method, instead of relying only on `parse_dict`.
 
 This detailed response provides a strong foundation for building a much-improved prompt parser. It addresses the core issues, outlines a robust approach, and highlights areas for further refinement. The key improvements are leveraging Pydantic for data modeling and validation, and using a recursive descent parser for structured and readable parsing logic.
 
@@ -1086,11 +1100,11 @@ Possible areas for improvement:
 
 1. **Parameter Parsing**: The parameters are parsed using a series of splits and regex checks. Maybe using a structured approach with a state machine or a more declarative parser could make it cleaner.
 
-2. **Handling Permutations**: The permutation expansion code in permutations.py uses loops and manual string manipulation. Maybe using itertools.product for generating combinations could simplify the code.
+1. **Handling Permutations**: The permutation expansion code in permutations.py uses loops and manual string manipulation. Maybe using itertools.product for generating combinations could simplify the code.
 
-3. **Image URL Extraction**: The image URLs are extracted by splitting the list of tokens. Using a regex to find all URLs at the start might be more efficient.
+1. **Image URL Extraction**: The image URLs are extracted by splitting the list of tokens. Using a regex to find all URLs at the start might be more efficient.
 
-4. **Use of Pydantic Models**: The current models in midjourney/models.py have validators. Perhaps leveraging Pydantic's built-in validation more could reduce custom code.
+1. **Use of Pydantic Models**: The current models in midjourney/models.py have validators. Perhaps leveraging Pydantic's built-in validation more could reduce custom code.
 
 Alternative Approaches:
 
@@ -1185,15 +1199,18 @@ Review and Analysis:
 - **Current Approach**: The existing code manually splits strings and uses loops for parsing, which can be error-prone and hard to maintain. For example, the parameter parsing in core/parameters.py splits on spaces and handles quoted values manually, which might not cover all edge cases.
 
 - **Proposed Improvements**:
+
   - **Parser Combinators**: Using a library like `parsy` makes the parsing logic more declarative, reducing the need for complex state management.
   - **itertools for Permutations**: Leveraging itertools.product can simplify generating permutations and reduce the risk of bugs in nested cases.
   - **Regex for URLs**: A single regex can extract all leading image URLs more efficiently than splitting and checking each token.
 
 - **Potential Issues**:
+
   - **Performance**: Parser combinators might have a performance cost for very long prompts. However, given that prompts are typically not excessively long, this is acceptable.
   - **Learning Curve**: Introducing a new library (like `parsy`) might require some learning, but it improves code readability.
 
 - **Further Optimizations**:
+
   - **Memoization**: For permutation expansion, caching parts that don't change could speed up processing.
   - **Precompiled Regex**: Using precompiled regex patterns for URL detection and parameter splitting.
 
@@ -1315,12 +1332,14 @@ Hello, I’m GPT-4.
 Here's my analysis and suggested improvements for the Midjargon parser system:
 
 1. **Core Issues in Current Implementation**
+
 - Complex state management in permutation parsing
 - Fragmented parameter handling across multiple modules
 - Overly nested validation logic
 - Mix of string manipulation approaches
 
 2. **Proposed Architectural Changes**
+
 - Use parser combinators for structured parsing
 - Separate tokenization from interpretation
 - Use immutability for parser state
@@ -1383,7 +1402,9 @@ def parse_permutations(state: ParseState) -> Generator[list[str], None, None]:
 ```
 
 3. **Key Enhancements**
+
 - **Permutation Handling**:
+
 ```python
 def expand_permutations(text: str) -> list[str]:
     stack = [[]]
@@ -1432,9 +1453,9 @@ Overall, the goal is to modularize each part: tokenization, permutation expansio
 So the steps would be:
 
 1. Tokenize the input into URLs, text, parameters, and permutation blocks.
-2. Expand permutations using itertools.product.
-3. Parse parameters into a structured format with validation.
-4. Combine everything into the final parsed prompt structure.
+1. Expand permutations using itertools.product.
+1. Parse parameters into a structured format with validation.
+1. Combine everything into the final parsed prompt structure.
 
 Each of these steps can be a separate component, making the code more maintainable and testable. This approach should handle edge cases like nested permutations and escaped characters more gracefully while improving performance through efficient combination generation.
 </think>
@@ -1606,30 +1627,34 @@ print("Params:", [(p.name, p.value) for p in parser.params])
 Key improvements:
 
 1. **Structural Patterns**:
+
 - Uses parser combinators through tokenization pipeline
 - Separate tokenization from interpretation
 - Immutable ParserState for tracking position
 - Type hints throughout
 
 2. **Efficiency**:
+
 - Generator-based tokenization for memory efficiency
 - itertools.product for Cartesian permutations
 - Lazy evaluation where possible
 
 3. **Validation**:
+
 - Pydantic models for data integrity
 - Centralized parameter type conversion
 - Clear error handling
 
 4. **Readability**:
+
 - Declarative token specification
 - Separate concerns for different prompt elements
 - Clear data flow through parser stages
 
 5. **Extensibility**:
+
 - Easy to add new parameter types
 - Modular token handling
 - Clear extension points for new features
 
 This approach handles the core requirements while being more maintainable and type-safe. The parser generates structured output that can be directly validated and processed by downstream systems.
-

@@ -10,11 +10,11 @@ requires-python = ">=3.10"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 dependencies = [
-    "pydantic>=2.0.0",
-    "rich>=13.0.0",
-    "fire>=0.5.0",
-    "python-box>=7.3.2",
-    "fal-client>=0.5.8",
+  "pydantic>=2.0.0",
+  "rich>=13.0.0",
+  "fire>=0.5.0",
+  "python-box>=7.3.2",
+  "fal-client>=0.5.8",
 ]
 
 [[project.authors]]
@@ -23,10 +23,7 @@ email = "adam+github@twardoch.com"
 
 [project.optional-dependencies]
 
-test = [
-    "pytest>=8.0.0",
-    "pytest-cov>=4.1.0",
-]
+test = ["pytest>=8.0.0", "pytest-cov>=4.1.0"]
 
 [project.urls]
 Documentation = "https://github.com/twardoch/midjargon#readme"
@@ -39,10 +36,10 @@ midjargon = "midjargon.__main__:main"
 [tool.rye]
 managed = true
 dev-dependencies = [
-    "pytest>=8.0.0",
-    "pytest-cov>=6.0.0",
-    "ruff>=0.2.0",
-    "mypy>=1.8.0",
+  "pytest>=8.0.0",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.2.0",
+  "mypy>=1.8.0",
 ]
 
 [tool.hatch.metadata]
@@ -54,13 +51,13 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = [
-    "E",  # pycodestyle errors
-    "W",  # pycodestyle warnings
-    "F",  # pyflakes
-    "I",  # isort
-    "C",  # flake8-comprehensions
-    "B",  # flake8-bugbear
-    "UP",  # pyupgrade
+  "E",  # pycodestyle errors
+  "W",  # pycodestyle warnings
+  "F",  # pyflakes
+  "I",  # isort
+  "C",  # flake8-comprehensions
+  "B",  # flake8-bugbear
+  "UP", # pyupgrade
 ]
 ignore = []
 
@@ -92,11 +89,7 @@ parallel = true
 source_pkgs = ["midjargon", "tests"]
 
 [tool.coverage.report]
-exclude_lines = [
-    "no cov",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-]
+exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]
 
 [tool.hatch.version]
 source = "vcs"
@@ -106,14 +99,10 @@ version_scheme = "post-release"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = [
-    "error",
-    "ignore::DeprecationWarning",
-    "ignore::UserWarning",
-]
+filterwarnings = ["error", "ignore::DeprecationWarning", "ignore::UserWarning"]
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
-    "rounds: Number of rounds",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "rounds: Number of rounds",
 ]
 
 [tool.hatch.build.hooks.vcs]
@@ -163,22 +152,20 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min",    # Minimum time
-    "max",    # Maximum time
-    "mean",   # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr",    # Inter-quartile range
-    "ops",    # Operations per second
-    "rounds", # Number of rounds
-] 
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
+]
 
 
 [tool.pyright]
 include = ["src", "tests"]
-exclude = ["**/node_modules",
-    "**/__pycache__",
-]
+exclude = ["**/node_modules", "**/__pycache__"]
 ignore = ["_private"]
 defineConstant = { DEBUG = true }
 
@@ -187,4 +174,3 @@ reportMissingTypeStubs = false
 
 pythonVersion = "3.10"
 pythonPlatform = "Linux"
-

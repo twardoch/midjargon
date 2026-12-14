@@ -8,20 +8,20 @@ The `midjargon` package breaks down these prompts into structured components wit
 
 ## Who is Midjargon for?
 
-*   **Midjourney Users:** Those who frequently create or experiment with Midjourney prompts and want better control over variations and structure.
-*   **Developers & AI Engineers:** Programmers integrating prompt parsing into Python applications or custom tools.
-*   **Content Creators & Prompt Engineers:** People converting prompts between AI image services or systematically exploring large prompt spaces.
+- **Midjourney Users:** Those who frequently create or experiment with Midjourney prompts and want better control over variations and structure.
+- **Developers & AI Engineers:** Programmers integrating prompt parsing into Python applications or custom tools.
+- **Content Creators & Prompt Engineers:** People converting prompts between AI image services or systematically exploring large prompt spaces.
 
 ## Why use Midjargon?
 
-*   **Accurate Parsing:** Splits complex Midjourney prompts into text, image URLs, parameters, and weights.
-*   **Permutation Expansion:** Handles all combinations from `{option1, option2}` syntax, including nested groups and escaped characters.
-*   **Parameter Validation:** Enforces Midjourney's parameter rules—numeric ranges, types, boolean flags, multi-value support.
-*   **Image URL Support:** Extracts and validates image URLs at the start of prompts.
-*   **Weighted Prompts:** Processes multi-part prompts with weighting syntax (e.g., `text1 ::1 text2 ::0.5`).
-*   **Type Safety:** Full type hints and Pydantic models ensure clean data handling.
-*   **CLI Tool:** Command-line interface for fast parsing, expansion, and conversion with JSON output.
-*   **Format Conversion:** Parses Midjourney prompts and converts them to Fal.ai or back to Midjourney format.
+- **Accurate Parsing:** Splits complex Midjourney prompts into text, image URLs, parameters, and weights.
+- **Permutation Expansion:** Handles all combinations from `{option1, option2}` syntax, including nested groups and escaped characters.
+- **Parameter Validation:** Enforces Midjourney's parameter rules—numeric ranges, types, boolean flags, multi-value support.
+- **Image URL Support:** Extracts and validates image URLs at the start of prompts.
+- **Weighted Prompts:** Processes multi-part prompts with weighting syntax (e.g., `text1 ::1 text2 ::0.5`).
+- **Type Safety:** Full type hints and Pydantic models ensure clean data handling.
+- **CLI Tool:** Command-line interface for fast parsing, expansion, and conversion with JSON output.
+- **Format Conversion:** Parses Midjourney prompts and converts them to Fal.ai or back to Midjourney format.
 
 ## Installation
 
@@ -54,25 +54,29 @@ python -m midjargon --help
 
 **Main commands:**
 
-*   **`perm`**: Expand permutations.
-    ```bash
-    midjargon perm "A {red, blue} cat sitting on a {mat, rug} --mood {happy, sleepy}"
-    ```
+- **`perm`**: Expand permutations.
 
-*   **`json`**: Parse prompt to structured JSON. Expands permutations by default.
-    ```bash
-    midjargon json "A futuristic cityscape --ar 16:9 --v 6 --style raw"
-    ```
+  ```bash
+  midjargon perm "A {red, blue} cat sitting on a {mat, rug} --mood {happy, sleepy}"
+  ```
 
-*   **`mj`**: Convert to valid Midjourney prompt string(s).
-    ```bash
-    midjargon mj "A detailed portrait --ar 1:1 --stylize 250"
-    ```
+- **`json`**: Parse prompt to structured JSON. Expands permutations by default.
 
-*   **`fal`**: Convert to Fal.ai format.
-    ```bash
-    midjargon fal "photo of a robot --ar 1:1 --seed 123"
-    ```
+  ```bash
+  midjargon json "A futuristic cityscape --ar 16:9 --v 6 --style raw"
+  ```
+
+- **`mj`**: Convert to valid Midjourney prompt string(s).
+
+  ```bash
+  midjargon mj "A detailed portrait --ar 1:1 --stylize 250"
+  ```
+
+- **`fal`**: Convert to Fal.ai format.
+
+  ```bash
+  midjargon fal "photo of a robot --ar 1:1 --seed 123"
+  ```
 
 **Command-specific help:**
 
@@ -89,10 +93,10 @@ Use `midjargon` programmatically in your projects.
 
 **Key functions from `midjargon.core.converter`:**
 
-*   `permute_prompt(text: str) -> list[str]`: Expands permutations.
-*   `parse_prompt(text: str, permute: bool = True) -> MidjargonDict | list[MidjargonDict]`: Parses to generic dictionaries.
-*   `to_midjourney_prompts(prompt_input) -> MidjourneyPrompt | list[MidjourneyPrompt]`: Parses and validates into `MidjourneyPrompt` Pydantic models.
-*   `to_fal_dicts(prompt_input) -> FalDict | list[FalDict]`: Converts to Fal.ai dictionaries.
+- `permute_prompt(text: str) -> list[str]`: Expands permutations.
+- `parse_prompt(text: str, permute: bool = True) -> MidjargonDict | list[MidjargonDict]`: Parses to generic dictionaries.
+- `to_midjourney_prompts(prompt_input) -> MidjourneyPrompt | list[MidjourneyPrompt]`: Parses and validates into `MidjourneyPrompt` Pydantic models.
+- `to_fal_dicts(prompt_input) -> FalDict | list[FalDict]`: Converts to Fal.ai dictionaries.
 
 **Example: Parsing for Midjourney**
 
@@ -131,38 +135,43 @@ This section explains how `midjargon` works internally and how to contribute.
 
 ### Processing Pipeline
 
-1.  **Input Permutation (`midjargon.core.permutations`):**
-    *   The raw prompt is first expanded by `expand_permutations`.
-    *   Handles `{option1, option2}`, nested groups like `{a, {b, c}}`, and escaped characters (`\,`, `\{`, `\}`).
-    *   Output is a list of all possible prompt strings.
+1. **Input Permutation (`midjargon.core.permutations`):**
 
-2.  **Core Parsing (`midjargon.core.parser`):**
-    *   Each expanded string is parsed by `parse_midjargon_prompt_to_dict`.
-    *   Extracts leading image URLs.
-    *   Separates text from parameter section (starting with `--`).
-    *   Parameter parsing via `midjargon.core.parameters`:
-        *   Splits on `--`.
-        *   Separates names from values.
-        *   Handles boolean flags and normalizes aliases.
+   - The raw prompt is first expanded by `expand_permutations`.
+   - Handles `{option1, option2}`, nested groups like `{a, {b, c}}`, and escaped characters (`\,`, `\{`, `\}`).
+   - Output is a list of all possible prompt strings.
 
-3.  **Validation & Modeling (`midjargon.engines`):**
-    *   Generic `MidjargonDict` is passed to engine-specific parsers.
-    *   Each engine defines Pydantic models (e.g., `MidjourneyPrompt`) with type and constraint info.
-    *   Engine parser (e.g., `MidjourneyParser`) converts `MidjargonDict` to typed model:
-        *   Applies type conversion.
-        *   Validates against allowed ranges and enums.
-        *   Sets defaults where needed.
-    *   Validation logic uses Pydantic's `@field_validator` and `@model_validator`.
+1. **Core Parsing (`midjargon.core.parser`):**
 
-4.  **Conversion & Serialization (`midjargon.core.converter`):**
-    *   High-level functions orchestrate permutation, parsing, and validation.
-    *   `MidjourneyParser.to_prompt_string()` serializes model back to prompt string.
-    *   `FalParser` converts `MidjargonDict` to `FalDict` for Fal.ai API.
+   - Each expanded string is parsed by `parse_midjargon_prompt_to_dict`.
+   - Extracts leading image URLs.
+   - Separates text from parameter section (starting with `--`).
+   - Parameter parsing via `midjargon.core.parameters`:
+     - Splits on `--`.
+     - Separates names from values.
+     - Handles boolean flags and normalizes aliases.
 
-5.  **CLI (`midjargon.cli.main`):**
-    *   Built with `fire` library.
-    *   `MidjargonCLI` defines `perm`, `json`, `mj`, `fal` commands.
-    *   Calls `midjargon.core.converter` functions and outputs JSON or formatted text.
+1. **Validation & Modeling (`midjargon.engines`):**
+
+   - Generic `MidjargonDict` is passed to engine-specific parsers.
+   - Each engine defines Pydantic models (e.g., `MidjourneyPrompt`) with type and constraint info.
+   - Engine parser (e.g., `MidjourneyParser`) converts `MidjargonDict` to typed model:
+     - Applies type conversion.
+     - Validates against allowed ranges and enums.
+     - Sets defaults where needed.
+   - Validation logic uses Pydantic's `@field_validator` and `@model_validator`.
+
+1. **Conversion & Serialization (`midjargon.core.converter`):**
+
+   - High-level functions orchestrate permutation, parsing, and validation.
+   - `MidjourneyParser.to_prompt_string()` serializes model back to prompt string.
+   - `FalParser` converts `MidjargonDict` to `FalDict` for Fal.ai API.
+
+1. **CLI (`midjargon.cli.main`):**
+
+   - Built with `fire` library.
+   - `MidjargonCLI` defines `perm`, `json`, `mj`, `fal` commands.
+   - Calls `midjargon.core.converter` functions and outputs JSON or formatted text.
 
 ### Midjourney Syntax
 
@@ -206,62 +215,68 @@ For full details on Midjourney prompt syntax—including parameters, ranges, mul
 
 Contributions welcome. Follow these steps:
 
-*   **Setup:**
-    1.  Clone the repo:
-        ```bash
-        git clone https://github.com/twardoch/midjargon.git
-        cd midjargon
-        ```
-    2.  Use a virtual environment. With `uv`:
-        ```bash
-        uv venv
-        uv pip install -e ".[all]"
-        ```
-        Or standard tools:
-        ```bash
-        python -m venv .venv
-        source .venv/bin/activate
-        pip install -e ".[all]"
-        ```
-    3.  Install `hatch` for task management:
-        ```bash
-        pip install hatch
-        ```
+- **Setup:**
 
-*   **Run Tests:**
-    ```bash
-    hatch test
-    ```
+  1. Clone the repo:
+     ```bash
+     git clone https://github.com/twardoch/midjargon.git
+     cd midjargon
+     ```
+  1. Use a virtual environment. With `uv`:
+     ```bash
+     uv venv
+     uv pip install -e ".[all]"
+     ```
+     Or standard tools:
+     ```bash
+     python -m venv .venv
+     source .venv/bin/activate
+     pip install -e ".[all]"
+     ```
+  1. Install `hatch` for task management:
+     ```bash
+     pip install hatch
+     ```
 
-*   **Format & Lint:**
-    ```bash
-    hatch run lint:all
-    # Or:
-    hatch run lint:fmt
-    hatch run lint:style
-    ```
+- **Run Tests:**
 
-*   **Type Check:**
-    ```bash
-    hatch run lint:typing
-    ```
+  ```bash
+  hatch test
+  ```
 
-*   **Commit Messages:**
-    Use conventional commits: `feat:`, `fix:`, etc.
+- **Format & Lint:**
 
-*   **Pull Requests:**
-    *   Submit to main development branch.
-    *   Include:
-        *   Description of changes.
-        *   Passing tests.
-        *   Lint and type checks.
-        *   Updated docs if needed.
+  ```bash
+  hatch run lint:all
+  # Or:
+  hatch run lint:fmt
+  hatch run lint:style
+  ```
 
-*   **Code Style:**
-    *   Follow PEP 8 (enforced by Ruff).
-    *   Prefer clarity.
-    *   Use type hints.
-    *   Leverage Pydantic for data validation.
+- **Type Check:**
+
+  ```bash
+  hatch run lint:typing
+  ```
+
+- **Commit Messages:**
+  Use conventional commits: `feat:`, `fix:`, etc.
+
+- **Pull Requests:**
+
+  - Submit to main development branch.
+  - Include:
+    - Description of changes.
+    - Passing tests.
+    - Lint and type checks.
+    - Updated docs if needed.
+
+- **Code Style:**
+
+  - Follow PEP 8 (enforced by Ruff).
+  - Prefer clarity.
+  - Use type hints.
+  - Leverage Pydantic for data validation.
 
 ### License
 

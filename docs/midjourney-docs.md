@@ -75,6 +75,7 @@ Be respectful.
 Access the Midjourney Bot through Discord's web browser, mobile app, or desktop app. You need a verified Discord account.
 
 Guides for creating or verifying your Discord account:
+
 - Create Discord Account
 - Verify Discord Account
 
@@ -117,6 +118,7 @@ Interact with the Midjourney Bot using commands. Commands create images, change 
 The `/imagine` command generates images from text prompts. Learn more about Prompts.
 
 **How to Use `/imagine`**
+
 - Type `/imagine prompt:` in the message field
 - Or select `/imagine` from slash commands
 - Enter your image description
@@ -169,6 +171,7 @@ Open the image in your midjourney.com gallery.
 10\. **Save Your Image**
 
 Click the image to open it full-size, then:
+
 - Right-click and choose `Save image`
 - On mobile: long-tap and tap the download icon
 
@@ -188,6 +191,7 @@ Upload and blend your images using the `/blend` command.
 ### Midjourney Bot Assistance
 
 Need help? Try these commands:
+
 - `/help` - Information and tips
 - `/ask` - Answers to Bot questions
 
@@ -206,6 +210,7 @@ A Prompt is a short text phrase that the Bot interprets to produce an image. The
 Midjourney is open by default. Content must be Safe For Work (SFW) to keep the platform welcoming.
 
 **We have 4 main rules:**
+
 - Be kind and respect each other
 - SFW content only
 - Share creations thoughtfully
@@ -218,12 +223,14 @@ Use these tools with joy, wonder, responsibility, and respect.
 ### Rules
 
 **Be kind and respect each other**
+
 - Violent behavior, harassment, or incitement won't be tolerated
 - Don't create disrespectful, aggressive, or abusive content
 - Don't use imagery of real people that could cause harm
 - Respect others' rights and privacy
 
 **SFW content only**
+
 - No gore or adult content
 - Avoid visually shocking or disturbing material
 
@@ -238,6 +245,7 @@ Nudity, sexual organs, sexualized imagery, fetishes, people in showers or toilet
 - No inflammatory images of public figures
 
 **Share creations thoughtfully**
+
 - Don't repost others' work without permission
 - Consider how others might view your content
 - No misinformation or election influence
@@ -245,6 +253,7 @@ Nudity, sexual organs, sexualized imagery, fetishes, people in showers or toilet
 - Don't mislead about image nature or source
 
 **No unauthorized automation**
+
 - Accounts are for individual use (one per person)
 - No API access except rare explicit exceptions
 - No third-party apps or scripts
@@ -293,10 +302,12 @@ Use this tool with respect.
 ### Self-Policing and Reporting
 
 Some prompts accidentally produce NSFW content. Delete these using:
+
 - ❌ emoji reaction
 - Right-click → Apps → `Cancel Job`
 
 Flag content for review:
+
 - Right-click → Apps → `Report Job` (Discord)
 - Select `...` under image → `Report` (website)
 
@@ -308,7 +319,7 @@ A prompt is a short text phrase that the Midjourney Bot interprets to produce an
 
 Can be as simple as one word, phrase, or emoji.
 
-**Prompting Tip:** 
+**Prompting Tip:**
 The Bot works best with simple, short phrases. Avoid long lists of requests.
 
 Instead of: "Show me a picture of lots of blooming California poppies, make them bright, vibrant orange, and draw them in an illustrated style with colored pencils"
@@ -347,6 +358,7 @@ Describe what you want, not what you don't want. Asking for a party "without cak
 Simple prompts work but rely on Midjourney's default style. Include important elements for more control.
 
 Be clear about crucial context:
+
 - Subject: person, animal, character, location, object
 - Medium: photo, painting, illustration, sculpture
 - Environment: indoors, outdoors, moon, underwater, city
@@ -502,8 +514,8 @@ Not compatible with --tile parameter in V5.x/6.0.
 ### How to Use Upscale Tools
 
 1. Generate an image with `/imagine`
-2. Select with `U` buttons
-3. Choose `Upscale (Subtle)` or `Upscale (Creative)`
+1. Select with `U` buttons
+1. Choose `Upscale (Subtle)` or `Upscale (Creative)`
 
 Upscale jobs generated before new upscalers by refreshing with `/show` command. Compatible upscalers appear under refreshed jobs.
 
@@ -528,23 +540,25 @@ Compatible with V5, V6, Niji 5, and Niji 6.
 ### How to Use Vary Region
 
 1. Generate image with `/imagine`
-2. Upscale with `U` buttons
-3. Click `🖼️ Vary (Region)` to open editor
-4. Select freehand or rectangular tools
-5. Choose areas to regenerate
+1. Upscale with `U` buttons
+1. Click `🖼️ Vary (Region)` to open editor
+1. Select freehand or rectangular tools
+1. Choose areas to regenerate
    - Larger selections = more creative changes
    - Smaller selections = subtle changes
    - Note: Can't edit selections, but can undo steps
-6. Click `Submit →` to send request
+1. Click `Submit →` to send request
    - Note: Can use multiple times with different selections
-7. View results in new image grid
+1. View results in new image grid
 
 ### Vary Region Examples
 
 - Upscaled Image: colorful candy brooches
+
   - Selection → Result
 
 - Upscaled Image: architectural drawing of a house
+
   - Selection → Result
 
 ### Vary Region + Remix Mode
@@ -572,25 +586,26 @@ Compatible with V5, V6, Niji 5, and Niji 6.
 ### How to Use Remix Mode with Vary (Region)
 
 1. Enable Remix Mode in `/settings`
-2. Generate image with `/imagine`
-3. Upscale with `U` buttons
-4. Click `🖼️ Vary (Region)` to open editor
-5. Select areas to regenerate
+1. Generate image with `/imagine`
+1. Upscale with `U` buttons
+1. Click `🖼️ Vary (Region)` to open editor
+1. Select areas to regenerate
    - Larger selections = more creative changes
    - Smaller selections = subtle changes
    - Note: Can't edit selections, but can undo steps
-6. Modify your prompt
+1. Modify your prompt
    - Focus on selected area details
    - Be direct: "meadow stream" not "Please change the trail"
-7. Click `Submit →` to send request
+1. Click `Submit →` to send request
    - Note: Can experiment with different selections and prompts
-8. View results in new image grid
+1. View results in new image grid
 
 ### Next Steps
 
 You can upscale varied images and use Vary Region again.
 
 Examples:
+
 - Selection → Result
 - Updated prompt: "hot air balloon lithograph" → Result
 - Updated prompt: "castle in the meadow lithograph" → Result
@@ -606,11 +621,13 @@ Examples:
 ### Examples
 
 1. Original: `gouache alligator in sunglasses`
+
    - Selection
    - Updated: `gouache alligator in green sunglasses`
    - Result
 
-2. Original: `scratchboard apple tree branch`
+1. Original: `scratchboard apple tree branch`
+
    - Selection
    - Updated: `rainbow scratchboard apple tree branch`
    - Result
@@ -706,8 +723,8 @@ Images generated in DMs follow content and moderation rules. They appear on midj
 **How to Message the Bot**
 
 1. Click the Midjourney Bot in Member List (or anywhere the name appears)
-2. Send any message to begin DM conversation
-3. Find archived DMs by messaging the bot again
+1. Send any message to begin DM conversation
+1. Find archived DMs by messaging the bot again
 
 **Troubleshooting**
 
@@ -761,9 +778,9 @@ Make a private Discord server to organize work, notes, and inspiration.
 **Add App**
 
 1. Select Midjourney Bot from User List
-2. Click Add App
-3. Choose server from dropdown
-4. Click Authorize
+1. Click Add App
+1. Choose server from dropdown
+1. Click Authorize
 
 Alternative: Use "Add to Server" button on Bot's Discord App Directory page.
 
@@ -775,7 +792,7 @@ To disable Bot in specific channels:
 Edit Channel → Permissions tab → @everyone → Uncheck "Use Application Commands"
 
 For granular control:
-Settings → Integrations → Permissions tab → \+ Midjourney Bot → Manage Integration
+Settings → Integrations → Permissions tab → + Midjourney Bot → Manage Integration
 Set slash command permissions for individual roles and channels.
 
 **Get Status Updates**
@@ -875,7 +892,7 @@ Search all user-generated images by prompt text (e.g., `cyberpunk cats`) or para
 Default: random recent community images. Click Randomize for new set or use sorting options:
 
 Random: Recent random images
-Hot: Trending images  
+Hot: Trending images\
 Top (Day/Week/Month): Highest-rated images for period
 Likes: Images you've liked
 
@@ -897,17 +914,17 @@ View prompt details and parameters.
 
 1. Prompt Text and Parameters: Full prompt with settings and references.
 
-2. Menu Buttons:
-Options: Copy prompt details manually.
-Search: Find similar images.
-Like: Add to "Liked" view.
+1. Menu Buttons:
+   Options: Copy prompt details manually.
+   Search: Find similar images.
+   Like: Add to "Liked" view.
 
-3. Use:
-Image: Use as image prompt.
-Style: Use as Style Reference.
-Prompt: Copy full text to imagine bar.
+1. Use:
+   Image: Use as image prompt.
+   Style: Use as Style Reference.
+   Prompt: Copy full text to imagine bar.
 
-4. Explore Feed: Navigate nearby images or scroll with mouse wheel.
+1. Explore Feed: Navigate nearby images or scroll with mouse wheel.
 
 ## Chapter 18: Create Page
 
@@ -931,16 +948,16 @@ Example: Default Relax mode, but `--fast` for single job.
 
 Website settings match these features:
 
-| Setting Name | Feature |
-|--------------|---------|
-| Image Size | Aspect Ratio |
-| Stylization | Stylize |
-| Weirdness | Weird |
-| Variety | Chaos |
-| Mode | Style |
-| Version | Version |
-| Speed | Relax/Fast/Turbo |
-| Stealth | Stealth Mode |
+| Setting Name | Feature          |
+| ------------ | ---------------- |
+| Image Size   | Aspect Ratio     |
+| Stylization  | Stylize          |
+| Weirdness    | Weird            |
+| Variety      | Chaos            |
+| Mode         | Style            |
+| Version      | Version          |
+| Speed        | Relax/Fast/Turbo |
+| Stealth      | Stealth Mode     |
 
 Website and Discord settings sync automatically. Stealth Mode requires Pro or Mega plans.
 
@@ -953,9 +970,11 @@ Search Create feed by prompt text or parameters.
 Recent images appear at top of Create page.
 
 Hover over generated images:
+
 - `Vary Subtle` and `Vary Strong` buttons. See Variations page.
 
 Hover over prompt display (right side):
+
 - Rerun: Repeat job
 - Use: Copy prompt to imagine bar
 - Hide: Remove from Create feed and Organize tab
@@ -972,20 +991,21 @@ Additional actions appear.
 
 1. Job Type: Hover to preview original image set with parent highlighted.
 
-2. Menu Buttons:
-Options: Copy details manually
-Download: Save image
-Search: Find similar images
-Like: Add to "Liked" view
+1. Menu Buttons:
+   Options: Copy details manually
+   Download: Save image
+   Search: Find similar images
+   Like: Add to "Liked" view
 
-3. Create Feed: Navigate nearby images or scroll with mouse wheel.
+1. Create Feed: Navigate nearby images or scroll with mouse wheel.
 
-4. Creation Actions:
+1. Creation Actions:
+
 - Remix, Vary Region, Pan, Zoom, Repaint
 - Customize visible buttons with "More options"
 - Use buttons to add elements to next job:
   - Image: Add as image prompt
-  - Style: Add as Style Reference  
+  - Style: Add as Style Reference
   - Prompt: Copy full text (including parameters)
 
 Hide images to declutter Archive. Hidden images require "Hidden" filter to view. Unhide anytime.
@@ -1013,44 +1033,45 @@ Only works with Midjourney-generated images.
 **Editor Tools**
 
 1. **Erase**
-Change image parts by erasing areas for regeneration. Select extra space around details for best results. (Vary Region equivalent)
+   Change image parts by erasing areas for regeneration. Select extra space around details for best results. (Vary Region equivalent)
 
-2. **Restore**  
-Refine erase selections.
+1. **Restore**\
+   Refine erase selections.
 
-3. **Undo / Redo / Reset**
-Navigate edit history.
+1. **Undo / Redo / Reset**
+   Navigate edit history.
 
-4. **Brush Size**
-Control erase/restore diameter.
+1. **Brush Size**
+   Control erase/restore diameter.
 
-5. **Scale**
-Expand image in all directions. (Zoom Out equivalent)
+1. **Scale**
+   Expand image in all directions. (Zoom Out equivalent)
 
-6. **Aspect Ratio Selection**
-Choose new ratio. Midjourney expands original to fit. (Custom Zoom equivalent)
+1. **Aspect Ratio Selection**
+   Choose new ratio. Midjourney expands original to fit. (Custom Zoom equivalent)
 
-7. **Edit Prompt**
-Modify text, parameters, or references. `Reset Prompt` restores original. (Remix equivalent)
+1. **Edit Prompt**
+   Modify text, parameters, or references. `Reset Prompt` restores original. (Remix equivalent)
 
 Prompt editing tip: Reflect changes in prompt text. Describe desired details or new space.
 
 8. **Reposition**
-Drag image to reposition. New space fills on submit. Disappearing parts excluded from job.
+   Drag image to reposition. New space fills on submit. Disappearing parts excluded from job.
 
-9. **Size Bars**
-Extend or crop with edge bars. (Pan equivalent)
+1. **Size Bars**
+   Extend or crop with edge bars. (Pan equivalent)
 
-10. **Submit / Back / Close**
-Submit when satisfied. Back returns to original lightbox.
+1. **Submit / Back / Close**
+   Submit when satisfied. Back returns to original lightbox.
 
 ## Chapter 20: External Editor
 
 Upload images for editing with Midjourney tools.
 
 Available to subscribers meeting one requirement:
+
 - Yearly subscription
-- 12+ consecutive months subscribed  
+- 12+ consecutive months subscribed
 - 10,000+ generated jobs
 
 Visit Manage Subscription page to upgrade.
@@ -1058,11 +1079,13 @@ Visit Manage Subscription page to upgrade.
 **External Editor Access & Guidelines**
 
 Requirements:
+
 - Age compliance with Terms of Service
 - Follow laws, Community Guidelines, policies
 - Content removal/moderation at discretion
 
 **Your Responsibilities**
+
 - Accountable for all input, created, shared content
 - Must have rights to edit uploaded images
 - Discontinue use if disagreeing with rules
@@ -1078,8 +1101,9 @@ Refer to Terms of Service for privacy, payments, disputes.
 **External Editor Tools**
 
 Open editor and choose:
+
 - Gallery image
-- `Edit from URL` 
+- `Edit from URL`
 - `Edit Uploaded Image`
 
 Uploaded images visible only to you.
@@ -1089,28 +1113,28 @@ Uploaded images visible only to you.
 Remix, Vary Region, Pan, Zoom simultaneously.
 
 1. **Move / Resize**
-Reposition or scale starting image. Grey-and-white checkerboard indicates new space to fill.
+   Reposition or scale starting image. Grey-and-white checkerboard indicates new space to fill.
 
-2. **Erase**
-Select areas for regeneration. (Vary Region equivalent)
+1. **Erase**
+   Select areas for regeneration. (Vary Region equivalent)
 
-3. **Restore**
-Refine erase selections.
+1. **Restore**
+   Refine erase selections.
 
-4. **Undo / Redo / Reset**
-Navigate edit history.
+1. **Undo / Redo / Reset**
+   Navigate edit history.
 
-5. **Suggest Prompt**
-Generate prompt matching starting image with Describe tool.
+1. **Suggest Prompt**
+   Generate prompt matching starting image with Describe tool.
 
-6. **Brush Size**
-Control erase/restore diameter.
+1. **Brush Size**
+   Control erase/restore diameter.
 
-7. **Image Scale**
-Expand image in all directions. (Zoom Out equivalent)
+1. **Image Scale**
+   Expand image in all directions. (Zoom Out equivalent)
 
-8. **Aspect Ratio Selection**
-Choose new ratio. Midjourney expands original to fit. (Custom Zoom equivalent)
+1. **Aspect Ratio Selection**
+   Choose new ratio. Midjourney expands original to fit. (Custom Zoom equivalent)
 
 Click `Submit Edit` when satisfied.
 
@@ -1158,8 +1182,9 @@ Describe: Generate subjects/descriptors. Click phrases to append to prompt.
 Add image to prompt → Default: image prompt.
 
 Hover over image to choose:
+
 - Character Reference
-- Style Reference  
+- Style Reference
 - Image Prompt (default)
 - Remove
 
@@ -1198,16 +1223,16 @@ Hide on website: Removes from Archive but remains visible to others.
 **Creating, Searching, and Organizing Images**
 
 1. **Imagine Bar**
-Enter prompts, manage references, adjust settings.
+   Enter prompts, manage references, adjust settings.
 
-2. **Search Prompts**
-Search created images by text or parameters. Results limited to your images.
+1. **Search Prompts**
+   Search created images by text or parameters. Results limited to your images.
 
-3. **Organize**
-Toggle organization sidebar.
+1. **Organize**
+   Toggle organization sidebar.
 
-4. **Timeline**
-Jump to specific days. Recent dates at top.
+1. **Timeline**
+   Jump to specific days. Recent dates at top.
 
 **Folders, Filters, and View Options**
 
@@ -1235,8 +1260,9 @@ Image Size: Control tile size.
 **Bulk Selection and Actions**
 
 **Bulk Selection**
+
 - Click date checkbox for daily selection
-- Drag cursor to select groups  
+- Drag cursor to select groups
 - `Shift + Click` individual images
 - Click outside selection or use menu to clear
 
@@ -1304,6 +1330,7 @@ Merge 2-5 images by concept and aesthetics.
 Mobile-optimized equivalent of multiple image prompts with `/imagine`.
 
 Limitations:
+
 - Max 5 images (use `/imagine` for more)
 - No text prompts (use `/imagine` for text+image)
 - Default 1:1 aspect ratio
@@ -1313,8 +1340,9 @@ Limitations:
 Upload 2-5 images after command entry. Drag/drop or mobile photo library.
 
 Optional `dimensions` field for ratio selection:
+
 - Square (1:1)
-- Portrait (2:3)  
+- Portrait (2:3)
 - Landscape (3:2)
 
 Custom suffixes apply like `/imagine`. Aspect ratios in command override suffix ratios.
@@ -1407,8 +1435,9 @@ Available for Versions 5.1, 5.2, 6, Niji 6. Reduces default aesthetic.
 Influences artistic application strength.
 
 Values:
+
 - Low (--s 50)
-- Med (--s 100)  
+- Med (--s 100)
 - High (--s 250)
 - Very High (--s 750)
 
@@ -1493,11 +1522,12 @@ Result:
 Please ~~create~~ a **whimsical majestic tower of donuts**, **intricately crafted** and adorned with a **mesmerizing array of colorful sprinkles**. **Bring this sugary masterpiece** to life, ~~ensuring every~~ **detail** is **rendered** in ~~stunning~~ **magical realism**. ~~Thank you!~~
 
 **SHORTENED PROMPTS**
+
 1. Please, majestic tower of donuts, crafted, array of colorful sprinkles, sugary masterpiece, rendered, magical realism
-2. Please, majestic tower of donuts, colorful sprinkles, sugary masterpiece, rendered, magical realism
-3. majestic tower of donuts, colorful sprinkles, sugary, magical realism
-4. majestic tower of donuts, colorful sprinkles, magical
-5. tower of donuts, sprinkles
+1. Please, majestic tower of donuts, colorful sprinkles, sugary masterpiece, rendered, magical realism
+1. majestic tower of donuts, colorful sprinkles, sugary, magical realism
+1. majestic tower of donuts, colorful sprinkles, magical
+1. tower of donuts, sprinkles
 
 Analysis reveals unnecessary words. "Magical" caused fairytale castle elements.
 
@@ -1623,24 +1653,26 @@ Default: 0.
 ## Chapter 32: Model Version Parameters
 
 **Default Values (Version 5.2)**
-| Parameter | Default | Range |
-|-----------|---------|-------|
-| Aspect Ratio | 1:1 | any |
-| Chaos | 0 | 0–100 |
-| Quality | 1 | .25, .5, 1 |
-| Seed | Random | 0–4294967295 |
-| Stop | 100 | 10–100 |
-| Stylize | 100 | 0–1000 |
+
+| Parameter    | Default | Range        |
+| ------------ | ------- | ------------ |
+| Aspect Ratio | 1:1     | any          |
+| Chaos        | 0       | 0–100        |
+| Quality      | 1       | .25, .5, 1   |
+| Seed         | Random  | 0–4294967295 |
+| Stop         | 100     | 10–100       |
+| Stylize      | 100     | 0–1000       |
 
 **Default Values (Version 6)**
-| Parameter | Default | Range |
-|-----------|---------|--------|
-| Aspect Ratio | 1:1 | 1:1–14:1 |
-| Chaos | 0 | 0–100 |
-| Quality | 1 | .25, .5, 1 |
-| Seed | Random | 0–4294967295 |
-| Stop | 100 | 10–100 |
-| Stylize | 100 | 0–1000 |
+
+| Parameter    | Default | Range        |
+| ------------ | ------- | ------------ |
+| Aspect Ratio | 1:1     | 1:1–14:1     |
+| Chaos        | 0       | 0–100        |
+| Quality      | 1       | .25, .5, 1   |
+| Seed         | Random  | 0–4294967295 |
+| Stop         | 100     | 10–100       |
+| Stylize      | 100     | 0–1000       |
 
 Ratios over 2:1 are experimental.
 
@@ -1655,21 +1687,21 @@ Some parameters work only with earlier models.
 
 **Compatibility**
 
-| Feature | Initial Gen | Variations + Remix | V6 | V5.2 | Niji 5 |
-|---------|-------------|-------------------|----|-----|--------|
-| Max Aspect Ratio | ✓ | ✓ | any | any | any |
-| Chaos | ✓ | ✓ | 0–100 | 0–100 | 0–100 |
-| Image Weight | ✓ | ✓ | 0–3 | 0–2 | 0–2 |
-| No | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Quality | ✓ | ✓ | .25/.5/1 | .25/.5/1 | .25/.5/1 |
-| Repeat | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Seed | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Stop | ✓ | ✓ | 10–100 | 10–100 | 10–100 |
-| Style | ✓ | ✓ | raw | raw | cute/etc |
-| Stylize | ✓ | ✓ | 0–1000 | 0–1000 | 0–1000 |
-| Tile | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Video | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Weird | ✓ | ✓ | 0–3000 | 0–1000 | 0–1000 |
+| Feature          | Initial Gen | Variations + Remix | V6       | V5.2     | Niji 5   |
+| ---------------- | ----------- | ------------------ | -------- | -------- | -------- |
+| Max Aspect Ratio | ✓           | ✓                  | any      | any      | any      |
+| Chaos            | ✓           | ✓                  | 0–100    | 0–100    | 0–100    |
+| Image Weight     | ✓           | ✓                  | 0–3      | 0–2      | 0–2      |
+| No               | ✓           | ✓                  | ✓        | ✓        | ✓        |
+| Quality          | ✓           | ✓                  | .25/.5/1 | .25/.5/1 | .25/.5/1 |
+| Repeat           | ✓           | ✓                  | ✓        | ✓        | ✓        |
+| Seed             | ✓           | ✓                  | ✓        | ✓        | ✓        |
+| Stop             | ✓           | ✓                  | 10–100   | 10–100   | 10–100   |
+| Style            | ✓           | ✓                  | raw      | raw      | cute/etc |
+| Stylize          | ✓           | ✓                  | 0–1000   | 0–1000   | 0–1000   |
+| Tile             | ✓           | ✓                  | ✓        | ✓        | ✓        |
+| Video            | ✓           | ✓                  | ✓        | ✓        | ✓        |
+| Weird            | ✓           | ✓                  | 0–3000   | 0–1000   | 0–1000   |
 
 GPU minutes ≠ wait time. Jobs may process on multiple GPUs simultaneously.
 
@@ -1722,7 +1754,7 @@ Range: 0–100. Default: 0.
 
 `--c 0`: Nearly identical grids
 `--c 10`: Slight variations
-`--c 25`: Moderate variations  
+`--c 25`: Moderate variations\
 `--c 50`: More varied results
 `--c 80`: Unusual compositions
 
@@ -1791,36 +1823,36 @@ Compatible with Midjourney Version 6, 6.1, and Niji 6. Niji personalization is s
 
 Profiles represent different styles or moods. Manage them on your Personalize page.
 
-*Global Profile*  
+*Global Profile*\
 Holds existing personalization data. Only profile updated when liking images from other users on Explore page.
 
-*Standard Profiles*  
+*Standard Profiles*\
 Extra profiles for specific styles. Rank image pairs to define preferences.
 
-*Moodboard Profiles*  
+*Moodboard Profiles*\
 Vision boards created from selected images. Upload from device, provide URLs, or select from gallery.
 
 Rank image aesthetics on website for specific profiles. New data only applies to selected profile.
 
 **Personalization Walkthrough**
 
-1\. Visit Personalize page on Midjourney website  
-2\. Toggle personalization on (adds default profile to all prompts)  
-3\. Create standard profile: Rank image pairs until unlocked  
-4\. Create moodboard profile: Upload/select inspirational images  
-5\. Copy profile code to Imagine bar or clipboard  
+1\. Visit Personalize page on Midjourney website\
+2\. Toggle personalization on (adds default profile to all prompts)\
+3\. Create standard profile: Rank image pairs until unlocked\
+4\. Create moodboard profile: Upload/select inspirational images\
+5\. Copy profile code to Imagine bar or clipboard
 
 **Using Personalization**
 
-*On Web*  
-Add `--p` to prompt (uses default profile)  
-Add `--p pID` or `--p CODE` for specific profiles  
-Set default in Settings panel via dropdown menu  
+*On Web*\
+Add `--p` to prompt (uses default profile)\
+Add `--p pID` or `--p CODE` for specific profiles\
+Set default in Settings panel via dropdown menu
 
-*In Discord*  
-Add `--p` to prompt (uses default profile)  
-Add `--p pID` or `--p CODE` for specific profiles  
-Use `🪄 Personalization` button in Midjourney settings (`/settings` command)  
+*In Discord*\
+Add `--p` to prompt (uses default profile)\
+Add `--p pID` or `--p CODE` for specific profiles\
+Use `🪄 Personalization` button in Midjourney settings (`/settings` command)
 
 Personalization requires sufficient ranking data. Error message appears if used without enough data.
 
@@ -1848,13 +1880,13 @@ Lower values limit personalization influence. Higher values increase it.
 
 Control generation time with `--quality` or `--q`
 
-Lower `--q` values: Faster generation, less detail  
+Lower `--q` values: Faster generation, less detail\
 Higher `--q` values: Slower generation, more detail (costs more GPU time)
 
 Version Quality Compatibility
 
 | Model Version | Quality .25 | Quality .5 | Quality 1 | Quality 2 |
-|---------------|-------------|------------|-----------|-----------|
+| ------------- | ----------- | ---------- | --------- | --------- |
 | Version 6.1   | ✓           | ✓          | ✓         | ✓         |
 | Version 6.0   | ✓           | ✓          | ✓         | x         |
 | Version 5.2   | ✓           | ✓          | ✓         | x         |
@@ -1870,8 +1902,8 @@ Default `--quality` value is 1. Other values round to closest available option.
 
 Prompt example: `intricate woodcut of a peony`
 
-`--quality .5`: Quickest, least detailed  
-`--quality 1`: Default setting  
+`--quality .5`: Quickest, least detailed\
+`--quality 1`: Default setting\
 `--quality 2`: Slower, more detailed
 
 **How to Use Quality Parameter**
@@ -1882,10 +1914,10 @@ Add `--quality <value>` or `--q <value>` to prompt end.
 
 Run Jobs multiple times with `--repeat` or `--r`
 
-`--repeat` values:  
-Basic subscribers: 2–4  
-Standard subscribers: 2–10  
-Pro and Mega subscribers: 2–40  
+`--repeat` values:\
+Basic subscribers: 2–4\
+Standard subscribers: 2–10\
+Pro and Mega subscribers: 2–40
 
 `--repeat` only works in Fast and Turbo GPU mode.
 
@@ -1897,8 +1929,8 @@ A Job is any bot action: `/imagine` grids, upscaling, variations.
 
 **Generation Modes**
 
-*Fast Mode*: Instant GPU access, uses subscription GPU time (default)  
-*Relax Mode*: Queued generation, 1–10 minute wait times  
+*Fast Mode*: Instant GPU access, uses subscription GPU time (default)\
+*Relax Mode*: Queued generation, 1–10 minute wait times
 
 Switch to Relax Mode with Standard or Pro subscription.
 
@@ -1906,28 +1938,28 @@ Switch to Relax Mode with Standard or Pro subscription.
 
 Bot uses seed numbers to create visual noise starting point for image grids.
 
-Same seed + prompt = similar images  
-Random seeds = varied results  
+Same seed + prompt = similar images\
+Random seeds = varied results
 
-`--seed` accepts whole numbers 0–4294967295  
-Only influences initial image grid  
+`--seed` accepts whole numbers 0–4294967295\
+Only influences initial image grid\
 Values not static between sessions
 
 **Seed Effects by Model**
 
-Versions `1`, `2`, `3`, `test`, `testp`: Similar composition/color/details  
+Versions `1`, `2`, `3`, `test`, `testp`: Similar composition/color/details\
 Versions `4`, `5`, `6`, `niji`: Nearly identical images
 
 **Seed Parameter Usage**
 
 Random seeds default if unspecified.
 
-Jobs with random seeds: `celadon owl pitcher`  
+Jobs with random seeds: `celadon owl pitcher`\
 Jobs with `--seed 123`: `celadon owl pitcher --seed 123`
 
 **Finding Seed Numbers**
 
-*Discord reaction*: React with ✉️ envelope emoji to Job  
+*Discord reaction*: React with ✉️ envelope emoji to Job\
 *Show command*: Revive past jobs with `/show <Job ID #>`, then react
 
 **How to Change Seeds**
@@ -1938,8 +1970,8 @@ Add `--seed <value>` to prompt end.
 
 Finish Jobs early with `--stop` parameter
 
-`--stop` values: 10–100  
-Default: 100  
+`--stop` values: 10–100\
+Default: 100\
 Doesn't work during Upscaling
 
 **Stop Comparison**
@@ -1966,18 +1998,18 @@ Versions 6, 5.2, 5.1, Niji 6 accept `--style raw`
 
 Alternative model with less automatic beautification. Better for specific style control.
 
-*Version 6*  
-`--v 6`: `black and white oak tree icon`  
+*Version 6*\
+`--v 6`: `black and white oak tree icon`\
 `--v 6 --style raw`: `black and white oak tree icon --style raw`
 
-*Version 5.2*  
-`--v 5.2`: `ice cream icon`  
+*Version 5.2*\
+`--v 5.2`: `ice cream icon`\
 `--v 5.2 --style raw`: `ice cream icon --style raw`
 
 **How to Use Styles**
 
-Add `--style <style name>` to prompt end (Discord or website)  
-Use `/settings` and select `🪄 RAW Mode` to append `--style raw` to all prompts  
+Add `--style <style name>` to prompt end (Discord or website)\
+Use `/settings` and select `🪄 RAW Mode` to append `--style raw` to all prompts\
 Website Settings: Choose Standard or Raw styles with mode buttons
 
 Standard Mode default. Override with `--style raw` in individual prompts. Switch back to Standard in settings when Raw is default.
@@ -1986,95 +2018,95 @@ Standard Mode default. Override with `--style raw` in individual prompts. Switch
 
 Influence image style using reference images
 
-Add with `--sref URL`  
-Only works with text prompts, not image-only prompts  
-Regular prompts must precede `--sref`  
-Multiple references: `--sref URL1 URL2 URL3`  
+Add with `--sref URL`\
+Only works with text prompts, not image-only prompts\
+Regular prompts must precede `--sref`\
+Multiple references: `--sref URL1 URL2 URL3`\
 Random references: `--sref random`
 
 Compatible with Midjourney and Niji Version 6
 
 **Privacy Notes**
 
-Upload images in direct messages to prevent server visibility  
+Upload images in direct messages to prevent server visibility\
 Image prompts visible on website unless in Stealth Mode
 
 **Examples**
 
-Reference Image: `CatSketch.png`  
-Prompt: `a cat`  
+Reference Image: `CatSketch.png`\
+Prompt: `a cat`\
 Prompt with reference: `a cat --sref https://url.com/CatSketch.png`
 
 **Style Weight Parameter**
 
-`--sw` controls reference strength (0–1000)  
-Default: 100  
+`--sw` controls reference strength (0–1000)\
+Default: 100\
 Individual references can have different weights: `--sref URL1::2 URL2::1 URL3::1`
 
 **Style Reference Versions**
 
 Four versions available. `--sv 4` is default.
 
-`--sv 1`: Original algorithm, "vibey"  
-`--sv 2`: Second iteration  
-`--sv 3`: Updated "vibey" version  
+`--sv 1`: Original algorithm, "vibey"\
+`--sv 2`: Second iteration\
+`--sv 3`: Updated "vibey" version\
 `--sv 4`: Updated second iteration
 
 **Random Style References**
 
-`--sref random` applies random abstract style  
-Rerolling or variations maintain same random style  
-Permutations or repeat prompts use different random styles  
+`--sref random` applies random abstract style\
+Rerolling or variations maintain same random style\
+Permutations or repeat prompts use different random styles\
 "random" replaced with style reference seed after submission
 
-Examples:  
+Examples:\
 `a cat --sref random` (repeated four times showing variation)
 
 **Style Reference Seeds**
 
-Random value becomes seed number: `--sref random` → `--sref 762351716`  
+Random value becomes seed number: `--sref random` → `--sref 762351716`\
 Use seed in future prompts for consistent style
 
-Examples:  
-`a cute cat --sref 762351716`  
-`a cute rubber duck --sref 762351716`  
-`a cute owl --sref 762351716`  
+Examples:\
+`a cute cat --sref 762351716`\
+`a cute rubber duck --sref 762351716`\
+`a cute owl --sref 762351716`\
 `a cute turtle --sref 762351716`
 
 ### Stylize
 
 Control artistic training influence with `--stylize` or `--s`
 
-Low values: Close prompt match, less artistic  
+Low values: Close prompt match, less artistic\
 High values: Very artistic, less prompt-connected
 
-Default: 100  
+Default: 100\
 Range: 0–1000 (current models)
 
 **Common Stylize Settings**
 
-*Version 6 influence*  
+*Version 6 influence*\
 Prompt: `child's drawing of a cat --s 100`
 
---stylize 0  
---stylize 50 (`▫️ Style Low`)  
---stylize 100 (default, `▫️ Style Med`)  
---stylize 250 (`▫️ Style High`)  
---stylize 500  
+--stylize 0\
+--stylize 50 (`▫️ Style Low`)\
+--stylize 100 (default, `▫️ Style Med`)\
+--stylize 250 (`▫️ Style High`)\
+--stylize 500\
 --stylize 750 (`▫️ Style Very High`)
 
 Prompt: `colorful risograph of a fig --s 100`
 
---stylize 50 (`▫️ Style Low`)  
---stylize 100 (default, `▫️ Style Med`)  
---stylize 250 (`▫️ Style High`)  
+--stylize 50 (`▫️ Style Low`)\
+--stylize 100 (default, `▫️ Style Med`)\
+--stylize 250 (`▫️ Style High`)\
 --stylize 750 (`▫️ Style Very High`)
 
 **How to Use Stylize**
 
-Add `--stylize <value>` or `--s <value>` to prompt end  
-Discord: Use `/settings` and select preferred stylize value  
-Website: Adjust slider in Settings (left=lower, right=higher)  
+Add `--stylize <value>` or `--s <value>` to prompt end\
+Discord: Use `/settings` and select preferred stylize value\
+Website: Adjust slider in Settings (left=lower, right=higher)
 
 Default applies to all prompts unless overridden.
 
@@ -2082,12 +2114,12 @@ Default applies to all prompts unless overridden.
 
 Generate seamless pattern tiles with `--tile`
 
-Works with Versions `1`, `2`, `3`, `test`, `testp`, `5`, `5.1`, `5.2`, `6`  
-Produces single tile only  
+Works with Versions `1`, `2`, `3`, `test`, `testp`, `5`, `5.1`, `5.2`, `6`\
+Produces single tile only
 
 **Examples**
 
-`a pattern of pink and blue striped river stones --tile`  
+`a pattern of pink and blue striped river stones --tile`\
 `a pattern of colorful watercolor fall leaves --tile`
 
 **How to Use Tile Parameter**
@@ -2096,58 +2128,58 @@ Add `--tile` to prompt end.
 
 ### Version
 
-Switch models with `--version` or `--v` parameter  
+Switch models with `--version` or `--v` parameter\
 Different models excel at different image types
 
-Accepted values: 1, 2, 3, 4, 5, 5.0, 5.1, 5.2, 6, 6.1  
-Abbreviated as `--v`  
+Accepted values: 1, 2, 3, 4, 5, 5.0, 5.1, 5.2, 6, 6.1\
+Abbreviated as `--v`\
 Default: `--v 6.1`
 
 **Model Version 6.1**
 
-Released July 30, 2024  
-25% faster than Version 6  
+Released July 30, 2024\
+25% faster than Version 6\
 More coherent images with precise details
 
-Examples:  
-`vibrant California poppies --v 6.1`  
+Examples:\
+`vibrant California poppies --v 6.1`\
 `high contrast surreal collage --v 6.1`
 
 **Model Version 6**
 
-Released December 20, 2023  
-Default: February 14 – July 30, 2024  
-Enhanced prompt accuracy for longer inputs  
-Improved coherence and knowledge  
+Released December 20, 2023\
+Default: February 14 – July 30, 2024\
+Enhanced prompt accuracy for longer inputs\
+Improved coherence and knowledge\
 Advanced image prompting and remixing
 
-Examples:  
-`vibrant California poppies --v 6`  
+Examples:\
+`vibrant California poppies --v 6`\
 `high contrast surreal collage --v 6`
 
 **Niji Model 6**
 
-Collaboration with Spellbrush for anime styles  
+Collaboration with Spellbrush for anime styles\
 Excellent at dynamic/action shots and character compositions
 
 Use `--niji 6` parameter or `/settings` command selecting `🌈 Niji version 6`
 
-Examples:  
-`vibrant California poppies --niji 6`  
+Examples:\
+`vibrant California poppies --niji 6`\
 `high contrast surreal collage --niji 6`
 
 **Niji 6 vs. Midjourney Version 6**
 
-Version 6: `vibrant California poppies --v 6`  
+Version 6: `vibrant California poppies --v 6`\
 Niji 6: `vibrant California poppies --niji 6`
 
-Version 6: `fruit salad tree --v 6`  
+Version 6: `fruit salad tree --v 6`\
 Niji 6: `fruit salad tree --v 6 --style raw`
 
 **How to Switch Models**
 
-Use `--version` or `--v` parameter  
-Discord: `/settings` command, select from dropdown  
+Use `--version` or `--v` parameter\
+Discord: `/settings` command, select from dropdown\
 Website: Settings button, choose preferred version
 
 Legacy models: See Legacy Model Versions page
@@ -2156,23 +2188,23 @@ Legacy models: See Legacy Model Versions page
 
 Create generation videos with `--video` parameter
 
-React to finished job with ✉️ envelope emoji for video link  
-Only works on image grids, not upscales  
-Discord only  
-Compatible with Versions 5.2, 6, niji 5, niji 6, and legacy versions  
+React to finished job with ✉️ envelope emoji for video link\
+Only works on image grids, not upscales\
+Discord only\
+Compatible with Versions 5.2, 6, niji 5, niji 6, and legacy versions\
 Videos deleted after 30 days
 
 **Examples**
 
-`vibrant California Poppies --video`  
+`vibrant California Poppies --video`\
 `a botanical sketch of a fern fronds --video`
 
 **How to Get Video Link**
 
-1\. Add `--video` to prompt end  
-2\. After Job completion, click Add Reaction  
-3\. Select ✉️ Envelope emoji  
-4\. Bot sends video link to Direct Messages  
+1\. Add `--video` to prompt end\
+2\. After Job completion, click Add Reaction\
+3\. Select ✉️ Envelope emoji\
+4\. Bot sends video link to Direct Messages\
 5\. Click link to view/download video
 
 **How to Use Video Parameter**
@@ -2185,94 +2217,94 @@ Direct messages still subject to content rules and visible in website gallery.
 
 Explore unconventional aesthetics with `--weird` or `--w`
 
-Values: 0–3000  
-Default: 0  
-Highly experimental—effects may change over time  
-Compatible with Versions 5, 5.1, 5.2, 6, niji 5, niji 6  
+Values: 0–3000\
+Default: 0\
+Highly experimental—effects may change over time\
+Compatible with Versions 5, 5.1, 5.2, 6, niji 5, niji 6\
 Not fully compatible with seeds
 
 **Influence on Jobs**
 
-Optimal value depends on prompt—requires experimentation  
-Start with smaller values (250, 500)  
-Mix higher `--stylize` with `--weird` for conventionally attractive weird images  
+Optimal value depends on prompt—requires experimentation\
+Start with smaller values (250, 500)\
+Mix higher `--stylize` with `--weird` for conventionally attractive weird images\
 Example: `cyanotype cat --stylize 250 --weird 250`
 
-Examples:  
-`cyanotype cat --weird 250` (0, 250, 500, 1000)  
-`lithograph potato --weird 250` (0, 250, 500, 1000)  
+Examples:\
+`cyanotype cat --weird 250` (0, 250, 500, 1000)\
+`lithograph potato --weird 250` (0, 250, 500, 1000)\
 `clockwork chicken --weird 250` (0, 250, 500, 1000)
 
 **Parameter Differences**
 
-`--chaos`: Controls initial grid diversity  
-`--stylize`: Controls default aesthetic strength  
+`--chaos`: Controls initial grid diversity\
+`--stylize`: Controls default aesthetic strength\
 `--weird`: Controls unusualness compared to previous images
 
 **How to Use Weird**
 
-Add `--weird <value>` or `--w <value>` to prompt end  
-Website: Adjust slider in Settings (left=lower, right=higher)  
+Add `--weird <value>` or `--w <value>` to prompt end\
+Website: Adjust slider in Settings (left=lower, right=higher)\
 Default applies to all prompts unless overridden
 
 ### Text Generation
 
 Specify text in images with double quotation marks
 
-Version 6 supports "text in quotes" → image text  
-Example: `a cyberpunk cat with a neon sign that says "Midjourney"`  
+Version 6 supports "text in quotes" → image text\
+Example: `a cyberpunk cat with a neon sign that says "Midjourney"`\
 Single quotes don't work
 
-Supports standard Latin alphabet characters  
+Supports standard Latin alphabet characters\
 Shorter words/phrases generate more accurately
 
 Troubleshooting: Use `--style raw`, lower Stylize values, or Vary Region for corrections
 
 **Examples**
 
-`a cyberpunk cat with a neon sign that says "Midjourney"`  
-`a pastel watercolor landscape with "/imagine" written in the clouds`  
+`a cyberpunk cat with a neon sign that says "Midjourney"`\
+`a pastel watercolor landscape with "/imagine" written in the clouds`\
 `a cartoon drawing of a manual with the words "read the docs" in big text on the pages`
 
 ### Image Prompts
 
 Influence composition/style/colors with image prompts
 
-Combine images with text prompts  
-Works with URLs ending in .png, .gif, .jpg, .jpeg, .webp  
-Right-click/Copy Image Address for URLs  
+Combine images with text prompts\
+Works with URLs ending in .png, .gif, .jpg, .jpeg, .webp\
+Right-click/Copy Image Address for URLs\
 `/blend` command for simplified mobile prompting
 
 **Privacy Notes**
 
-Upload in direct messages to prevent server visibility  
+Upload in direct messages to prevent server visibility\
 Visible on website unless in Stealth Mode
 
 **How to Use Images in Prompts**
 
-1\. Upload image to Discord  
-2\. Copy URL:  
-Desktop: Right-click → Copy Link  
-Web: Click image → Right-click → Copy image address  
-Mobile: Tap/hold → Copy Media Link  
+1\. Upload image to Discord\
+2\. Copy URL:\
+Desktop: Right-click → Copy Link\
+Web: Click image → Right-click → Copy image address\
+Mobile: Tap/hold → Copy Media Link\
 Alternative: Click image → Open in Browser → Copy URL
 
 Drag image file into prompt box or paste URL after `/imagine prompt:`
 
 **Examples**
 
-Starting Images: Greecian statue, Vintage flowers, Ernst Haeckel's jellyfish/lichen, Hokusai's wave  
+Starting Images: Greecian statue, Vintage flowers, Ernst Haeckel's jellyfish/lichen, Hokusai's wave\
 Version 5 combinations shown
 
 **Image Weight Parameter**
 
-`--iw` adjusts image vs. text prompt importance  
+`--iw` adjusts image vs. text prompt importance\
 Default varies by model version
 
-Version 6/5: Default=1, Range=0–3  
+Version 6/5: Default=1, Range=0–3\
 Version 4/niji 6/5: Default=1, Range=0–2
 
-Example: `flowers.jpg birthday cake --iw .5`  
+Example: `flowers.jpg birthday cake --iw .5`\
 Values: .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 3
 
 **Technical Details**
@@ -2285,42 +2317,42 @@ Blend concepts with `::` separator
 
 **Basics**
 
-`::` separates prompt parts for individual consideration  
+`::` separates prompt parts for individual consideration\
 No space between colons
 
-Examples:  
-`space ship` (single concept: sci-fi spaceship)  
-`space:: ship` (separate concepts: sailing ship in space)  
-`cheese cake painting` (single concept: painted cheesecake)  
-`cheese:: cake painting` (separate: painted cakes made of cheese)  
+Examples:\
+`space ship` (single concept: sci-fi spaceship)\
+`space:: ship` (separate concepts: sailing ship in space)\
+`cheese cake painting` (single concept: painted cheesecake)\
+`cheese:: cake painting` (separate: painted cakes made of cheese)\
 `cheese:: cake:: painting` (three separate concepts)
 
 **Prompt Weights**
 
 Add number after `::` to assign relative importance
 
-Examples:  
-`space:: ship` (equal weight)  
+Examples:\
+`space:: ship` (equal weight)\
 `space::2 ship` (space twice as important)
 
-Weights normalize:  
-`space:: ship` = `space::1 ship` = `space::100 ship::100`  
+Weights normalize:\
+`space:: ship` = `space::1 ship` = `space::100 ship::100`\
 `cheese::2 cake` = `cheese::4 cake::2` = `cheese::100 cake::50`
 
 Model version compatibility varies for decimal weights
 
 **Negative Prompt Weights**
 
-Remove unwanted elements with negative weights  
+Remove unwanted elements with negative weights\
 Sum must remain positive
 
-Example:  
-`still life gouache painting` (various objects)  
+Example:\
+`still life gouache painting` (various objects)\
 `still life gouache painting:: fruit::-.5` (fewer fruits)
 
 **The --no Parameter**
 
-`--no` equals `-0.5` weight in multi-prompt  
+`--no` equals `-0.5` weight in multi-prompt\
 `vibrant tulip fields:: red::-.5` = `vibrant tulip fields --no red`
 
 ### Remix
@@ -2329,77 +2361,77 @@ Edit prompts/parameters after generation
 
 Enable with `/prefer remix` or `/settings` + `🎬 Remix Mode` button
 
-Edit text, image references, model versions, parameters, weights during variation, reroll, or pan  
-No changes = normal variation  
+Edit text, image references, model versions, parameters, weights during variation, reroll, or pan\
+No changes = normal variation\
 `V` buttons turn green when enabled
 
 **Using Remix**
 
 Example prompt: `line-art stack of pumpkins`
 
-1\. Click `🪄 Vary` or `V` button  
-2\. Select image to remix  
-3\. Modify prompt in pop-up  
+1\. Click `🪄 Vary` or `V` button\
+2\. Select image to remix\
+3\. Modify prompt in pop-up\
 4\. Bot generates new image with original influence
 
-Examples:  
-Original: `line-art stack of pumpkins`  
-Model change: `line-art stack of pumpkins --test`  
-Subject change: `balloon-animal shaped stack of pumpkins`  
+Examples:\
+Original: `line-art stack of pumpkins`\
+Model change: `line-art stack of pumpkins --test`\
+Subject change: `balloon-animal shaped stack of pumpkins`\
 Medium change: `vibrant illustrated stack of fruit`
 
 **Changing Parameters with Remix**
 
-Add/remove valid parameter combinations  
+Add/remove valid parameter combinations\
 Example: Version 3 to 4 with stylize 10000 fails (Version 4 incompatible with values over 1000)
 
-Compatible parameters:  
+Compatible parameters:\
 Aspect Ratio, Chaos, Image Weight, No, Seed, Same Seed, Stop, Stylize, Tile, Video
 
 Note: Changing aspect ratios stretches images—doesn't extend canvas or fix crops
 
 **Variation Modes and Remix**
 
-Versions 5/6 and Niji 5/6: High (default) vs. Low variation modes  
-High = stronger changes, Low = subtler changes  
+Versions 5/6 and Niji 5/6: High (default) vs. Low variation modes\
+High = stronger changes, Low = subtler changes\
 Low mode may hinder subject/composition changes but good for detail adjustments
 
-Examples:  
-Starting: `a horse`  
-Low mode remix: `a unicorn - Remix (Subtle)`  
+Examples:\
+Starting: `a horse`\
+Low mode remix: `a unicorn - Remix (Subtle)`\
 High mode remix: `a unicorn - Remix (Strong)`## Chapter 58: Legacy Model Version Parameters
 
-**Niji**  
-High Definition  
-Test  
-Testp  
-Version  
+**Niji**\
+High Definition\
+Test\
+Testp\
+Version
 
-**Legacy Upscaler Parameters**  
-Uplight  
-Upbeta  
+**Legacy Upscaler Parameters**\
+Uplight\
+Upbeta
 
-**Legacy Parameters**  
-Creative  
-Sameseed  
-Compatibility  
+**Legacy Parameters**\
+Creative\
+Sameseed\
+Compatibility
 
-**Legacy Model Version & Parameter Compatibility**  
-Deprecated Parameters  
+**Legacy Model Version & Parameter Compatibility**\
+Deprecated Parameters
 
 ### Deprecated Parameters
 
---width and --w (replaced with --aspect)  
---height and --h (replaced with --aspect)  
---fast (replaced with --quality)  
---vibe (now known as V1)  
---upanime  
---hq  
---newclip  
---nostretch  
---old  
+--width and --w (replaced with --aspect)\
+--height and --h (replaced with --aspect)\
+--fast (replaced with --quality)\
+--vibe (now known as V1)\
+--upanime\
+--hq\
+--newclip\
+--nostretch\
+--old
 
----
+______________________________________________________________________
 
 ## Chapter 59: Subscription Plans
 
@@ -2417,22 +2449,22 @@ Or log into the Midjourney website, click on your name, then select `Manage Subs
 
 For billing or subscription questions, visit help.midjourney.com.
 
----
+______________________________________________________________________
 
 ## Chapter 60: Plan Comparison
 
-| Feature | Basic Plan | Standard Plan | Pro Plan | Mega Plan |
-|--------|------------|---------------|----------|-----------|
-| **Monthly Cost** | $10 | $30 | $60 | $120 |
-| **Annual Cost** | $96 ($8/month) | $288 ($24/month) | $576 ($48/month) | $1152 ($96/month) |
-| **Fast GPU Time** | 3.3 hr/month | 15 hr/month | 30 hr/month | 60 hr/month |
-| **Relax GPU Time** | - | Unlimited | Unlimited | Unlimited |
-| **Extra GPU Purchase** | $4/hr | $4/hr | $4/hr | $4/hr |
-| **Direct Messages** | ✓ | ✓ | ✓ | ✓ |
-| **Stealth Mode** | - | ✓ | ✓ | ✓ |
-| **Concurrent Jobs** | 3 Jobs, 10 in queue | 3 Jobs, 10 in queue | 12 Fast, 3 Relaxed, 10 in queue | 12 Fast, 3 Relaxed, 10 in queue |
-| **Rate Images for Free Time** | ✓ | ✓ | ✓ | ✓ |
-| **Usage Rights** | General Commercial Terms | General Commercial Terms | General Commercial Terms | General Commercial Terms |
+| Feature                       | Basic Plan               | Standard Plan            | Pro Plan                        | Mega Plan                       |
+| ----------------------------- | ------------------------ | ------------------------ | ------------------------------- | ------------------------------- |
+| **Monthly Cost**              | $10                      | $30                      | $60                             | $120                            |
+| **Annual Cost**               | $96 ($8/month)           | $288 ($24/month)         | $576 ($48/month)                | $1152 ($96/month)               |
+| **Fast GPU Time**             | 3.3 hr/month             | 15 hr/month              | 30 hr/month                     | 60 hr/month                     |
+| **Relax GPU Time**            | -                        | Unlimited                | Unlimited                       | Unlimited                       |
+| **Extra GPU Purchase**        | $4/hr                    | $4/hr                    | $4/hr                           | $4/hr                           |
+| **Direct Messages**           | ✓                        | ✓                        | ✓                               | ✓                               |
+| **Stealth Mode**              | -                        | ✓                        | ✓                               | ✓                               |
+| **Concurrent Jobs**           | 3 Jobs, 10 in queue      | 3 Jobs, 10 in queue      | 12 Fast, 3 Relaxed, 10 in queue | 12 Fast, 3 Relaxed, 10 in queue |
+| **Rate Images for Free Time** | ✓                        | ✓                        | ✓                               | ✓                               |
+| **Usage Rights**              | General Commercial Terms | General Commercial Terms | General Commercial Terms        | General Commercial Terms        |
 
 If you have subscribed at any point, you can use your images freely. Companies making over $1,000,000 USD in gross revenue per year must purchase the Pro or Mega plan. See the Terms of Service for full details.
 
@@ -2440,7 +2472,7 @@ Subscribe to a plan at https://www.midjourney.com/account/ or use the `/subscrib
 
 **Don’t share your subscription link** – it’s unique to your account.
 
----
+______________________________________________________________________
 
 ### Payment Methods
 
@@ -2450,35 +2482,35 @@ Google Pay and Apple Pay are available in some regions.
 
 PayPal, wire transfers, and similar methods are not supported.
 
----
+______________________________________________________________________
 
 ### Manage Your Plan
 
 Manage subscriptions at https://www.midjourney.com/account/.
 
-**Automatic Renewal**  
-Unused monthly Fast GPU time does not roll over.  
+**Automatic Renewal**\
+Unused monthly Fast GPU time does not roll over.\
 Your payment method will be charged automatically at the end of each billing period.
 
-**Switch Plans**  
+**Switch Plans**\
 Upgrade anytime. Choose whether the upgrade takes effect immediately or at the end of the current billing cycle. Immediate upgrades offer prorated pricing based on usage.
 
 Downgrades always take effect at the end of the current billing cycle.
 
-**Proration Explained**  
-Unused Fast GPU time is credited when upgrading immediately.  
-Example: A Basic subscriber upgrading without using any time gets a $10 credit.  
+**Proration Explained**\
+Unused Fast GPU time is credited when upgrading immediately.\
+Example: A Basic subscriber upgrading without using any time gets a $10 credit.\
 A Standard subscriber upgrading after 50% usage gets a $15 credit.
 
-**Cancellation**  
+**Cancellation**\
 Cancel anytime at https://www.midjourney.com/account/. Cancellations take effect at the end of the billing cycle.
 
 Your images and account page remain intact after cancellation. Resubscribe anytime via the same link.
 
-**Refunds**  
+**Refunds**\
 Available only if lifetime usage is under 20 GPU minutes, including Relax Mode time. Eligible users see a refund dialog when cancelling.
 
----
+______________________________________________________________________
 
 ### Buy More Fast Hours
 
@@ -2492,17 +2524,18 @@ Purchased hours expire after 60 days (effective October 1, 2024).
 
 No refunds for purchased Fast hours.
 
----
+______________________________________________________________________
 
 ### Account Information
 
-Use `/info` to view account details:  
-- Remaining Fast time  
-- Lifetime usage stats  
-- Running or queued jobs  
-- Subscription renewal date  
+Use `/info` to view account details:
 
----
+- Remaining Fast time
+- Lifetime usage stats
+- Running or queued jobs
+- Subscription renewal date
+
+______________________________________________________________________
 
 ## Chapter 61: Stealth Mode
 
@@ -2514,25 +2547,27 @@ Pro and Mega plan subscribers can use Stealth Mode. It hides your images from pu
 
 If you cancel or downgrade your subscription, previously created Stealth images stay unpublished.
 
----
+______________________________________________________________________
 
 ### How to Switch to Stealth Mode
 
 Website and Discord settings are separate. Check both before generating private images.
 
-**In Discord**  
+**In Discord**
+
 - **Commands**: Use `/stealth` to enable, `/public` to disable. Applies to all future prompts until changed.
 - **Settings**: Use `/settings` and toggle the `üßç‚Äç‚ôÇÔ∏èPublic` button. Green = Public, Gray = Stealth.
 - **Parameters**: Add `--stealth` or `--public` to override default visibility for individual prompts.
 
-**On the Website**  
+**On the Website**
+
 - Toggle Stealth Mode in the Settings menu. Red `On` = Stealth, Gray `Off` = Public.
 - Applies to all prompts unless overridden with `--stealth` or `--public`.
 
-**Publishing/Unpublishing Images**  
+**Publishing/Unpublishing Images**\
 If your plan includes Stealth Mode, you can publish or unpublish existing images via the Archive page or individual image options.
 
----
+______________________________________________________________________
 
 ## Chapter 62: Earn Free Hours
 
@@ -2542,7 +2577,7 @@ Earned Fast hours expire 30 days after earning.
 
 Active subscription required to earn and use free hours.
 
----
+______________________________________________________________________
 
 ### How to Rank Images
 
@@ -2550,48 +2585,48 @@ Earn free time by ranking images daily. The top 2000 users by ranking activity e
 
 **Four ranking types**:
 
-1. **Curate Community Front Page**  
+1. **Curate Community Front Page**\
    Choose which image from each set should appear on the Explore feed. No effect on personalization.
 
-2. **Rank Image Aesthetics**  
-   Rank based on appearance, effort, colors, concept, or theme – not the prompt.  
+1. **Rank Image Aesthetics**\
+   Rank based on appearance, effort, colors, concept, or theme – not the prompt.\
    Contributes to Midjourney personalization.
 
-3. **Rank Niji Aesthetics**  
+1. **Rank Niji Aesthetics**\
    Rank only Niji-generated images. Affects Niji personalization for `--niji` prompts with personalization enabled.
 
-4. **Rank Prompt Accuracy**  
+1. **Rank Prompt Accuracy**\
    Choose which image best matches its prompt. No effect on personalization.
 
----
+______________________________________________________________________
 
 ### Surveys
 
-Surveys appear in the Tasks tab. Each shows how many Fast hours it awards before you begin.  
+Surveys appear in the Tasks tab. Each shows how many Fast hours it awards before you begin.\
 You can complete surveys without a subscription, but only active subscribers earn Fast time.
 
----
+______________________________________________________________________
 
 ### Track Free Hours
 
 Check your available earned and purchased Fast hours in the "Purchased & Awarded Fast Hours" box on your Manage Subscription page. Hover to see expiration dates.
 
----
+______________________________________________________________________
 
 ## Chapter 63: Fast, Relax, and Turbo Modes
 
 Midjourney uses GPUs to process prompts. Subscription plans determine how much GPU time you get.
 
-**Fast Mode**  
+**Fast Mode**\
 Default setting. Uses your monthly GPU time to provide near-instant access to a GPU.
 
-**Relax Mode**  
+**Relax Mode**\
 Available to Standard, Pro, and Mega subscribers. Unlimited image generation, but jobs queue behind others. Wait times are typically 1–10 minutes and reset monthly.
 
-**Turbo Mode**  
+**Turbo Mode**\
 Experimental high-speed mode. Up to 4x faster than Fast, but uses 2x the GPU minutes. Available only for Midjourney Model Versions 5, 5.1, 5.2, and 6. Falls back to Fast if unavailable or incompatible.
 
----
+______________________________________________________________________
 
 ### GPU Minute Costs
 
@@ -2599,16 +2634,16 @@ Average `/imagine` job = ~1 GPU minute.
 
 Factors affecting time:
 
-| Factor | Lower Time | Average Time | Higher Time |
-|--------|------------|--------------|-------------|
-| **Job Type** | Variations | `/imagine` | Upscale |
-| **Aspect Ratio** | Default (square) | Tall or wide | - |
+| Factor                | Lower Time              | Average Time      | Higher Time             |
+| --------------------- | ----------------------- | ----------------- | ----------------------- |
+| **Job Type**          | Variations              | `/imagine`        | Upscale                 |
+| **Aspect Ratio**      | Default (square)        | Tall or wide      | -                       |
 | **Quality Parameter** | `--q 0.25` or `--q 0.5` | `--q 1` (default) | `--q 2` (legacy models) |
-| **Stop Parameter** | `--stop 10` | `--stop 99` | `--stop 100` (default) |
+| **Stop Parameter**    | `--stop 10`             | `--stop 99`       | `--stop 100` (default)  |
 
 Use `/info` before and after to see GPU minute usage.
 
----
+______________________________________________________________________
 
 ### Switching Between Modes
 
@@ -2616,23 +2651,24 @@ All users have access to Fast and Turbo modes. Only Standard, Pro, and Mega plan
 
 Website and Discord settings are synced. Changes in one reflect in the other.
 
-**In Discord**  
+**In Discord**
+
 - **Commands**: Use `/fast`, `/relax`, or `/turbo` to switch modes.
 - **Settings**: Use `/settings` to choose `üê¢ Relax`, `üêá Fast`, or `‚ö° Turbo`.
 
-**Parameters**  
+**Parameters**\
 Override default mode with `--fast`, `--relax`, or `--turbo` in your prompt.
 
-**On the Website**  
+**On the Website**\
 Select your default mode in the Settings menu. Current mode is highlighted in red.
 
----
+______________________________________________________________________
 
 ### Definitions
 
 **Job**: Any action using the Midjourney Bot – `/imagine`, upscale, variation, etc.
 
----
+______________________________________________________________________
 
 ## Chapter 64: Contacting Support
 
