@@ -37,7 +37,9 @@ PARAMETER_ALIASES: dict[str, str] = {
 }
 
 # Parameters that take NO value (presence means True/None)
-FLAG_PARAMS: frozenset[str] = frozenset({"tile", "turbo", "relax", "video", "remix"})
+FLAG_PARAMS: frozenset[str] = frozenset(
+    {"tile", "turbo", "relax", "video", "remix", "raw"}
+)
 
 # Parameters that consume ALL remaining tokens until the next ``--``
 MULTI_VALUE_PARAMS: frozenset[str] = frozenset(
@@ -77,6 +79,21 @@ def _tokenize(param_str: str) -> list[str]:
     return tokens
 
 
+def _group_parameters(raw: str) -> list[tuple[str, list[str]]]:
+    """Group each parameter with its values, keeping repeated keys in order."""
+    if raw and not raw.startswith("--"):
+        raise ValueError(f"Parameter name cannot start with dash: {raw}")
+    groups: list[tuple[str, list[str]]] = []
+    for token in _tokenize(raw):
+        if token.startswith("--"):
+            if token == "--":
+                raise ValueError("Empty parameter name")
+            groups.append((token[2:], []))
+        else:
+            groups[-1][1].append(token)
+    return groups
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -99,74 +116,28 @@ def parse_parameters(param_str: str) -> ParamDict:
     if not param_str:
         return {}
 
-    stripped = param_str.strip()
-    if not stripped:
-        return {}
-
-    # Top-level string must begin with ``--``
-    if not stripped.startswith("--"):
-        raise ValueError(f"Parameter name cannot start with dash: {stripped}")
-
-    tokens = _tokenize(stripped)
     params: ParamDict = {}
-    i = 0
-
-    while i < len(tokens):
-        token = tokens[i]
-
-        if not token.startswith("--"):
-            raise ValueError(f"Parameter name cannot start with dash: {token}")
-
-        name = token[2:]  # strip the leading ``--``
-        if not name:
-            raise ValueError("Empty parameter name")
-
-        # ---- special: --niji [N] ----------------------------------------
-        if name == "niji":
-            i += 1
-            if i < len(tokens) and not tokens[i].startswith("--"):
-                params["version"] = f"niji {tokens[i]}"
-                i += 1
-            else:
-                params["version"] = "niji"
-            continue
-
+    for name, values in _group_parameters(param_str.strip()):
         expanded = PARAMETER_ALIASES.get(name, name)
+        if expanded not in MULTI_VALUE_PARAMS and expanded != "no":
+            limit = 0 if expanded in FLAG_PARAMS else 1
+            if len(values) > limit:
+                raise ValueError(
+                    f"Parameter name cannot start with dash: {values[limit]}"
+                )
 
-        # ---- flag parameters (no value) ------------------------------------
-        if expanded in FLAG_PARAMS:
+        if name == "niji":
+            params["version"] = f"niji {values[0]}" if values else "niji"
+        elif expanded in FLAG_PARAMS:
             params[expanded] = None
-            i += 1
-            continue
-
-        # ---- personalization: optional multi-value -------------------------
-        if expanded == "personalization":
-            i += 1
-            values: list[str] = []
-            while i < len(tokens) and not tokens[i].startswith("--"):
-                # A quoted token like "CODE1 CODE2" arrives as one token;
-                # split it so each code is a separate list element.
-                values.extend(tokens[i].split())
-                i += 1
-            params["personalization"] = values if values else None
-            continue
-
-        # ---- character_reference / style_reference: multi-value -----------
-        if expanded in {"character_reference", "style_reference"}:
-            i += 1
-            refs: list[str] = []
-            while i < len(tokens) and not tokens[i].startswith("--"):
-                refs.append(tokens[i])
-                i += 1
-            params[expanded] = refs
-            continue
-
-        # ---- regular single-value parameter --------------------------------
-        i += 1
-        if i >= len(tokens) or tokens[i].startswith("--"):
+        elif expanded == "personalization":
+            params[expanded] = " ".join(values).split() or None
+        elif expanded in {"character_reference", "style_reference"}:
+            refs = params.setdefault(expanded, [])
+            assert isinstance(refs, list)
+            refs.extend(values)
+        elif not values:
             raise ValueError(f"Missing value for parameter: {name}")
-
-        params[expanded] = tokens[i]
-        i += 1
-
+        else:
+            params[expanded] = " ".join(values)
     return params

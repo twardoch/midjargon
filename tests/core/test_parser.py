@@ -1,3 +1,4 @@
+# this_file: tests/core/test_parser.py
 """Tests for prompt parsing functionality."""
 
 from midjargon.core.parser import parse_midjargon_prompt_to_dict
@@ -92,3 +93,31 @@ def test_prompt_with_whitespace_handling():
     prompt = "a {  red  ,  blue  } bird"
     result = parse_midjargon_prompt_to_dict(prompt)
     assert result["text"] == "a { red , blue } bird"
+
+
+def test_repeated_references_keep_all_values_in_order() -> None:
+    result = parse_midjargon_prompt_to_dict(
+        f"cat --sref 001 2 --cref a --sref {IMAGE_URL} --cref b c"
+    )
+    assert result["style_reference"] == ["001", "2", IMAGE_URL]
+    assert result["character_reference"] == ["a", "b", "c"]
+
+
+def test_style_references_with_raw_and_multiword_exclusion() -> None:
+    result = parse_midjargon_prompt_to_dict(
+        "cat --sref 123 --raw --no green eyes --sw 150"
+    )
+    assert result["style_reference"] == ["123"]
+    assert result["raw"] is None
+    assert result["no"] == "green eyes"
+    assert result["style_weight"] == 150
+
+
+def test_style_references_directly_after_image() -> None:
+    result = parse_midjargon_prompt_to_dict(f"{IMAGE_URL} --sref 123 --sw 100")
+    assert result == {
+        "images": [IMAGE_URL],
+        "text": "",
+        "style_reference": ["123"],
+        "style_weight": 100,
+    }

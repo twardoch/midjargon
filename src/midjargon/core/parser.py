@@ -89,7 +89,9 @@ def parse_midjargon_prompt_to_dict(prompt: str) -> MidjargonDict:
     images, remaining = _extract_images(prompt)
 
     # 2. Split text from parameters on the first " --"
-    if " --" in remaining:
+    if remaining.startswith("--"):
+        text_raw, param_str = "", remaining
+    elif " --" in remaining:
         text_raw, param_tail = remaining.split(" --", 1)
         param_str = "--" + param_tail
     else:

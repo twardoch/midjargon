@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Flat prompt parsing preserves repeated `--sref` and `--cref` values in order.
+  References survive `--raw`, multi-word `--no` exclusions and prompts where
+  the parameters follow an image URL directly.
+
 ### Added
 
 - Comprehensive documentation in README.md detailing all features and usage
