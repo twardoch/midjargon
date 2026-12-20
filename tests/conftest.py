@@ -1,3 +1,4 @@
+# this_file: tests/conftest.py
 """Pytest configuration and shared fixtures."""
 
 import pytest
@@ -14,7 +15,9 @@ def sample_prompts():
         "with_flags": "landscape photo --tile --no blur,cars",
         "escaped_commas": "a {red\\, blue, green} bird",
         "nested": "a {big {red, blue}, small green} bird",
-        "multiple_images": "https://example.com/1.jpg https://example.com/2.jpg forest --iw 2",
+        "multiple_images": (
+            "https://example.com/1.jpg https://example.com/2.jpg forest --iw 2"
+        ),
     }
 
 

@@ -1,81 +1,44 @@
 #!/usr/bin/env python3
 # this_file: examples/basic_usage.py
+"""Run the offline examples with Python after installing this checkout."""
 
-"""
-Example script demonstrating basic usage of the midjargon package.
-"""
+import json
 
-from rich.console import Console
-from rich.panel import Panel
-
-from midjargon import expand_midjargon_input, parse_midjargon_prompt
-
-console = Console()
+from midjargon import (
+    expand_midjargon_input,
+    parse_midjargon_prompt,
+    parse_midjargon_prompt_to_dict,
+)
 
 
-def main():
-    # Example 1: Basic prompt parsing
-    console.print("\n[bold blue]Example 1: Basic Prompt[/]")
-    prompt = "a beautiful landscape --ar 16:9 --stylize 200"
-    result = parse_midjargon_prompt(prompt)
-    console.print(
-        Panel(
-            f"Text: {result.text}\n"
-            f"Aspect Ratio: {result.parameters.aspect}\n"
-            f"Stylize: {result.parameters.stylize}"
-        )
+def main() -> None:
+    """Compare the flat parser, typed model and permutation expander."""
+    source = (
+        "https://example.com/kite.jpg a {red,blue} kite "
+        "--sref 123 --sref 456 --sw 200 --raw --no storm clouds"
     )
+    variants = expand_midjargon_input(source)
+    rows = [parse_midjargon_prompt_to_dict(item) for item in variants]
+    assert [row["text"] for row in rows] == ["a red kite", "a blue kite"]
+    for row in rows:
+        assert row["images"] == ["https://example.com/kite.jpg"]
+        assert row["style_reference"] == ["123", "456"]
+        assert row["style_weight"] == 200
+        assert row["raw"] is None
+        assert row["no"] == "storm clouds"
+    print(json.dumps(rows, indent=2))
 
-    # Example 2: Using image references
-    console.print("\n[bold blue]Example 2: Image Reference[/]")
-    prompt = "https://example.com/image.jpg a photo in this style --stylize 100"
-    result = parse_midjargon_prompt(prompt)
-    console.print(
-        Panel(
-            f"Text: {result.text}\n"
-            f"Image URL: {result.images[0].url if result.images else 'None'}\n"
-            f"Stylize: {result.parameters.stylize}"
-        )
-    )
+    model = parse_midjargon_prompt("a kite --ar 3:2 --stylize 100")
+    assert model.parameters.aspect == "3:2"
+    assert model.parameters.stylize == 100
+    print(model.text, model.parameters.aspect, model.parameters.stylize)
 
-    # Example 3: Permutations
-    console.print("\n[bold blue]Example 3: Permutations[/]")
-    prompt = "a {red, blue} bird on a {green, yellow} tree"
-    variants = expand_midjargon_input(prompt)
-    for i, variant in enumerate(variants, 1):
-        console.print(f"Variant {i}: {variant.prompt.text}")
-
-    # Example 4: Weighted prompts
-    console.print("\n[bold blue]Example 4: Weighted Prompts[/]")
-    prompt = "first style::0.7 second style::0.3"
-    variants = expand_midjargon_input(prompt)
-    for variant in variants:
-        console.print(Panel(f"Text: {variant.prompt.text}\nWeight: {variant.weight}"))
-
-    # Example 5: Style references
-    console.print("\n[bold blue]Example 5: Style References[/]")
-    prompt = "test --sref p123456 --sw 200"
-    result = parse_midjargon_prompt(prompt)
-    if result.parameters.style_reference:
-        console.print(
-            Panel(
-                f"Text: {result.text}\n"
-                f"Style Code: {result.parameters.style_reference.code}\n"
-                f"Weight: {result.parameters.style_reference.weight}"
-            )
-        )
-
-    # Example 6: Combined features
-    console.print("\n[bold blue]Example 6: Combined Features[/]")
-    prompt = "a {vintage, modern} {portrait, landscape}::0.6 another style::0.4"
-    variants = expand_midjargon_input(prompt)
-    console.print(f"Total variants: {len(variants)}")
-    for i, variant in enumerate(variants, 1):
-        console.print(
-            Panel(
-                f"Variant {i}:\nText: {variant.prompt.text}\nWeight: {variant.weight}"
-            )
-        )
+    weighted = "paper::0.7 fabric::0.3"
+    assert expand_midjargon_input(weighted) == [weighted]
+    assert expand_midjargon_input(r"a {red\, blue,green} bird") == [
+        "a red, blue bird",
+        "a green bird",
+    ]
 
 
 if __name__ == "__main__":

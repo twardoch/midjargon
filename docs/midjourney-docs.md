@@ -1,3 +1,9 @@
+---
+this_file: docs/midjourney-docs.md
+---
+
+> Historical reference. See the [parser guide](parsing.md) for behavior verified against this checkout.
+
 # Midjourney Docs
 
 ## Chapter 1: Web Quick Start

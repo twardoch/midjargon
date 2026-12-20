@@ -1,3 +1,4 @@
+# this_file: src/midjargon/engines/midjourney/parser/core.py
 """
 Core parser implementation for Midjourney engine.
 """
@@ -148,7 +149,7 @@ class MidjourneyParser(EngineParser[MidjourneyPrompt]):
             # For other keys, process as usual
             processed_value = self.param_handler.process(name, value)
             if processed_value is not None:
-                # If the processed value starts with 'niji', assign directly, else add 'v' prefix
+                # Niji versions have no v prefix.
                 if isinstance(
                     processed_value, str
                 ) and processed_value.lstrip().lower().startswith("niji"):

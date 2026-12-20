@@ -1,23 +1,9 @@
 #!/usr/bin/env bash
-# build.sh: Lint, test, and build midjargon
-# midjargon: Parse and manipulate Midjourney-style prompts
-
+# this_file: build.sh
 set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
-echo "=== Linting ==="
-uvx ruff check --fix --unsafe-fixes . || true
-uvx ruff format . || true
-
-echo "=== Tests ==="
-if [ -d "tests" ] || find . -name "test_*.py" -not -path "./.git/*" | grep -q .; then
-    python -m pytest -x || true
-else
-    echo "No tests found, skipping."
-fi
-
-echo "=== Build ==="
-uvx hatch build
-
-echo "=== Build complete ==="
+uvx ruff check src tests examples
+uvx ruff format --check src tests examples
+uv run --isolated --no-project --python "${UV_PYTHON:-3.12}" --with-editable '.[test]' python -m pytest --cov=midjargon --cov-report=term-missing --cov-report=xml
+uv build

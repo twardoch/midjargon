@@ -145,11 +145,6 @@ def parse_midjargon_prompt(prompt: str) -> MJPrompt:
     Raises:
         ValueError: If the prompt is empty or parameters are invalid.
     """
-    from midjargon.engines.midjourney.midjourney import MidjourneyParser
+    from midjargon.engines.midjourney import parse_midjourney_dict
 
-    d = parse_midjargon_prompt_to_dict(prompt)
-    # Rename "images" → "image_prompts" for the engine parser
-    if "images" in d:
-        d["image_prompts"] = d.pop("images")
-    parser = MidjourneyParser()
-    return parser.parse_dict(d)
+    return parse_midjourney_dict(parse_midjargon_prompt_to_dict(prompt))

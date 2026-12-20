@@ -1,6 +1,7 @@
+# this_file: pyproject.toml
 [build-system]
 build-backend = "hatchling.build"
-requires = ["hatchling>=1.21.0", "hatch-vcs>=0.3.0"]
+requires = ["hatchling>=1.27", "hatch-vcs>=0.3.0"]
 
 [project]
 name = "midjargon"
@@ -8,13 +9,11 @@ dynamic = ["version"]
 description = "A package for parsing and manipulating Midjourney-style prompts"
 requires-python = ">=3.10"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "MIT"
 dependencies = [
   "pydantic>=2.0.0",
   "rich>=13.0.0",
   "fire>=0.5.0",
-  "python-box>=7.3.2",
-  "fal-client>=0.5.8",
 ]
 
 [[project.authors]]
@@ -32,18 +31,6 @@ Source = "https://github.com/twardoch/midjargon"
 
 [project.scripts]
 midjargon = "midjargon.__main__:main"
-
-[tool.rye]
-managed = true
-dev-dependencies = [
-  "pytest>=8.0.0",
-  "pytest-cov>=6.0.0",
-  "ruff>=0.2.0",
-  "mypy>=1.8.0",
-]
-
-[tool.hatch.metadata]
-allow-direct-references = true
 
 [tool.ruff]
 line-length = 88
@@ -85,8 +72,6 @@ tests = ["tests", "*/midjargon/tests"]
 [tool.coverage.run]
 branch = true
 source = ["midjargon"]
-parallel = true
-source_pkgs = ["midjargon", "tests"]
 
 [tool.coverage.report]
 exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]
@@ -110,58 +95,6 @@ version-file = "src/midjargon/__version__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/midjargon"]
-
-[[tool.hatch.envs.all.matrix]]
-python = ["3.11", "3.12"]
-
-[tool.hatch.envs.default]
-dependencies = ["pytest", "pytest-cov", "mypy>=1.0.0", "ruff>=0.1.0"]
-
-[tool.hatch.envs.default.scripts]
-lint = ["ruff check src/midjargon tests", "ruff format src/midjargon tests"]
-test = "pytest {args:tests}"
-test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/midjargon --cov=tests {args:tests}"
-type-check = "mypy src/midjargon tests"
-
-[tool.hatch.envs.lint]
-dependencies = ["mypy>=1.0.0", "ruff>=0.1.0"]
-detached = true
-
-[tool.hatch.envs.lint.scripts]
-all = ["style", "typing"]
-fmt = ["ruff format {args:.}", "ruff check --fix {args:.}"]
-style = ["ruff check {args:.}", "ruff format {args:.}"]
-typing = "mypy --install-types --non-interactive {args:src/midjargon tests}"
-
-[tool.hatch.envs.test]
-dependencies = [
-  "pytest>=7.0.0",
-  "pytest-cov>=4.0.0",
-  "pytest-xdist>=3.0.0",
-  "midjargon[test]",
-]
-
-[tool.hatch.envs.test.scripts]
-test = "pytest --cov=src/midjargon --cov-report=term-missing --cov-branch --no-cov-on-fail {args:tests}"
-test-cov = "pytest --cov=src/midjargon --cov-report=term-missing --cov-branch --no-cov-on-fail {args:tests}"
-
-[tool.pytest-benchmark]
-min_rounds = 100
-min_time = 0.1
-histogram = true
-storage = "file"
-save-data = true
-compare = [
-  "min",    # Minimum time
-  "max",    # Maximum time
-  "mean",   # Mean time
-  "stddev", # Standard deviation
-  "median", # Median time
-  "iqr",    # Inter-quartile range
-  "ops",    # Operations per second
-  "rounds", # Number of rounds
-]
-
 
 [tool.pyright]
 include = ["src", "tests"]

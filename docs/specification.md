@@ -1,3 +1,9 @@
+---
+this_file: docs/specification.md
+---
+
+> Historical reference. See the [parser guide](parsing.md) for behavior verified against this checkout.
+
 # Midjourney Prompt Format Specification
 
 _2025-02-06 by Adam Twardoch, not affiliated with Midjourney_

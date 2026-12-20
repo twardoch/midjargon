@@ -1,3 +1,4 @@
+# this_file: src/midjargon/__init__.py
 """
 midjargon
 
@@ -26,17 +27,29 @@ from midjargon.core.models import (
     StyleReference,
 )
 from midjargon.core.parser import parse_midjargon_prompt, parse_midjargon_prompt_to_dict
+from midjargon.core.type_defs import (
+    MidjargonDict,
+    MidjargonInput,
+    MidjargonList,
+    MidjargonPrompt,
+)
+from midjargon.engines.midjourney import parse_midjourney_dict
 
 __all__ = [
+    "CharacterReference",
+    "ImageReference",
     "MidjargonDict",
-    # Core types
     "MidjargonInput",
     "MidjargonList",
     "MidjargonPrompt",
-    # Midjourney-specific
+    "MidjourneyParameters",
     "MidjourneyPrompt",
-    # Core functions
+    "MidjourneyVersion",
+    "PromptVariant",
+    "StyleMode",
+    "StyleReference",
     "expand_midjargon_input",
+    "parse_midjargon_prompt",
     "parse_midjargon_prompt_to_dict",
     "parse_midjourney_dict",
 ]

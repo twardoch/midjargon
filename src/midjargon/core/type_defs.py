@@ -1,3 +1,4 @@
+# this_file: src/midjargon/core/type_defs.py
 """
 type_defs.py
 
@@ -17,4 +18,4 @@ MidjargonPrompt = str
 # - "images": list of image URLs (if any)
 # - "text": core text prompt
 # - All other parameters (keys without the '--' prefix)
-MidjargonDict = dict[str, None | str | list[str]]
+MidjargonDict = dict[str, None | str | int | float | list[str]]

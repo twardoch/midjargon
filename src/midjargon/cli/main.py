@@ -20,10 +20,9 @@ import fire
 from rich.console import Console
 from rich.panel import Panel
 
-from midjargon.core.input import expand_midjargon_input
-from midjargon.core.parser import parse_midjargon_prompt_to_dict
+from midjargon.core import converter
 from midjargon.engines.fal import to_fal_dict
-from midjargon.engines.midjourney import MidjourneyParser
+from midjargon.engines.midjourney import parse_midjourney_dict
 
 if TYPE_CHECKING:
     from midjargon.core.type_defs import MidjargonDict
@@ -54,39 +53,23 @@ def _handle_error(console: Console, error: Exception) -> NoReturn:
 
 def permute_prompt(prompt: str) -> list[str]:
     """Expand permutation groups in *prompt*; return list of variant strings."""
-    return expand_midjargon_input(prompt)
+    return converter.permute_prompt(prompt)
 
 
 def parse_prompt(prompt: str, *, permute: bool = True) -> list[MidjargonDict]:
-    """Parse *prompt* into a list of ``MidjargonDict`` objects.
-
-    When *permute* is True (default) all ``{…}`` groups are expanded first.
-    """
-    variants = expand_midjargon_input(prompt) if permute else [prompt]
-    return [parse_midjargon_prompt_to_dict(v) for v in variants]
+    """CLI helpers always return a list, even for one prompt."""
+    parsed = converter.parse_prompt(prompt, permute=permute)
+    return parsed if isinstance(parsed, list) else [parsed]
 
 
 def to_midjourney_prompts(prompt: str) -> list[dict[str, Any]]:
-    """Expand + parse *prompt* into serialisable Midjourney prompt dicts."""
-    parser = MidjourneyParser()
-    results = []
-    for variant in expand_midjargon_input(prompt):
-        d = parse_midjargon_prompt_to_dict(variant)
-        # Rename "images" → "image_prompts" for MidjourneyParser
-        if "images" in d:
-            d["image_prompts"] = d.pop("images")  # type: ignore[assignment]
-        mj = parser.parse_dict(d)
-        results.append(mj.model_dump())
-    return results
+    """Validate each variant and serialize the resulting models."""
+    return [parse_midjourney_dict(d).model_dump() for d in parse_prompt(prompt)]
 
 
 def to_fal_dicts(prompt: str) -> list[dict[str, Any]]:
-    """Expand + parse *prompt* and convert each variant to Fal.ai format."""
-    results = []
-    for variant in expand_midjargon_input(prompt):
-        d = parse_midjargon_prompt_to_dict(variant)
-        results.append(to_fal_dict(d))
-    return results
+    """Convert each variant to Fal format."""
+    return [to_fal_dict(d) for d in parse_prompt(prompt)]
 
 
 # ---------------------------------------------------------------------------

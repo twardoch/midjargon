@@ -172,7 +172,7 @@ class MidjourneyParameters(BaseModel):
                 return f"{w}:{h}"
             except ValueError as e:
                 msg = f"Invalid aspect ratio format: {e}"
-                raise ValueError(msg)
+                raise ValueError(msg) from e
         return v
 
     @field_validator("version")
@@ -192,9 +192,9 @@ class MidjourneyParameters(BaseModel):
                 return v_lower
             try:
                 return MidjourneyVersion(v)
-            except ValueError:
+            except ValueError as e:
                 msg = f"Invalid version value: {v}"
-                raise ValueError(msg)
+                raise ValueError(msg) from e
         return v
 
     @field_validator("seed")
@@ -208,9 +208,9 @@ class MidjourneyParameters(BaseModel):
         if isinstance(v, int | str):
             try:
                 return int(v)
-            except ValueError:
+            except ValueError as e:
                 msg = f"Invalid seed value: {v}"
-                raise ValueError(msg)
+                raise ValueError(msg) from e
         return v
 
     @property
@@ -222,8 +222,7 @@ class MidjourneyParameters(BaseModel):
             return f"{self.aspect_width}:{self.aspect_height}"
         return None
 
-    def to_string(self) -> str:
-        """Convert parameters to string format."""
+    def _render_options(self) -> list[str]:
         parts = []
 
         if self.version:
@@ -244,6 +243,10 @@ class MidjourneyParameters(BaseModel):
             parts.append(f"--stop {self.stop}")
         if self.aspect:
             parts.append(f"--ar {self.aspect}")
+        return parts
+
+    def _reference_options(self) -> list[str]:
+        parts = []
         if self.tile:
             parts.append("--tile")
         if self.turbo:
@@ -252,18 +255,19 @@ class MidjourneyParameters(BaseModel):
             parts.append("--relax")
         if self.no:
             parts.append(f"--no {','.join(self.no)}")
-        if self.character_reference:
-            for ref in self.character_reference:
-                parts.append(f"--cref {ref}")
-        if self.style_reference:
-            for ref in self.style_reference:
-                parts.append(f"--sref {ref}")
+        parts.extend(f"--cref {ref}" for ref in self.character_reference)
+        parts.extend(f"--sref {ref}" for ref in self.style_reference)
         if self.character_weight is not None and self.character_weight != 100.0:
             parts.append(f"--cw {self.character_weight}")
         if self.style_weight is not None:
             parts.append(f"--sw {self.style_weight}")
         if self.style_version is not None and self.style_version != 2:
             parts.append(f"--sv {self.style_version}")
+        return parts
+
+    def to_string(self) -> str:
+        """Serialize known options in a stable order, followed by extra parameters."""
+        parts = self._render_options() + self._reference_options()
         if self.repeat is not None:
             parts.append(f"--r {self.repeat}")
         if self.personalization:

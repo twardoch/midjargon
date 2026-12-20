@@ -1,3 +1,4 @@
+# this_file: tests/integration/test_workflow.py
 """Integration tests for complete midjargon workflow."""
 
 from __future__ import annotations
@@ -45,7 +46,10 @@ def process_prompt(prompt: str) -> list[MidjourneyPrompt]:
 
 def test_basic_workflow():
     """Test basic prompt workflow without permutations."""
-    prompt = f"a beautiful landscape --ar {ASPECT_WIDTH}:{ASPECT_HEIGHT} --stylize {STYLIZE_VALUE}"
+    prompt = (
+        f"a beautiful landscape --ar {ASPECT_WIDTH}:{ASPECT_HEIGHT} "
+        f"--stylize {STYLIZE_VALUE}"
+    )
     results = process_prompt(prompt)
 
     assert len(results) == 1

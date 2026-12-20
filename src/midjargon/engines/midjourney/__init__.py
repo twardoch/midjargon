@@ -1,3 +1,4 @@
+# this_file: src/midjargon/engines/midjourney/__init__.py
 """
 Midjourney engine for midjargon.
 """
@@ -7,12 +8,7 @@ from midjargon.engines.midjourney.midjourney import (
     MidjourneyPrompt,
     parse_midjourney_dict,
 )
-
-# Create a default parser instance
-_parser = MidjourneyParser()
-
-# Export the parse_dict function from the default parser
-parse_midjourney_dict = _parser.parse_dict
+from midjargon.engines.midjourney.models import ImagePrompt
 
 __all__ = [
     "ImagePrompt",

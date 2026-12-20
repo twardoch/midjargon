@@ -1,3 +1,4 @@
+# this_file: src/midjargon/engines/midjourney/parser/parameters.py
 """
 Parameter handling for the Midjourney parser.
 """
@@ -235,7 +236,10 @@ class ParameterHandler:
         # Validate value
         if not config.validator(value):
             if config.range:
-                msg = f"Invalid numeric value for {param_name}: {raw_value} - Value must be between {config.range[0]} and {config.range[1]}"
+                msg = (
+                    f"Invalid numeric value for {param_name}: {raw_value} - "
+                    f"Value must be between {config.range[0]} and {config.range[1]}"
+                )
             else:
                 msg = f"Invalid numeric value for {param_name}: {raw_value}"
             raise ParameterValidationError(param_name, str(raw_value), msg)

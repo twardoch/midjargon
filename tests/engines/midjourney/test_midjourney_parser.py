@@ -1,3 +1,4 @@
+# this_file: tests/engines/midjourney/test_midjourney_parser.py
 """Tests for Midjourney parser."""
 
 from typing import TYPE_CHECKING
@@ -419,7 +420,7 @@ def test_edge_cases():
     prompt = parser.parse_dict({"text": long_text})
     assert prompt.text == long_text
 
-    # Test prompt with mixed types in extra parameters - all should be converted to strings
+    # Check mixed extra parameter types.
     prompt = parser.parse_dict(
         {
             "text": "a photo",

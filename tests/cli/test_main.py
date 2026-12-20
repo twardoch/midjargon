@@ -1,4 +1,5 @@
 #!/usr/bin/env -S uv run
+# this_file: tests/cli/test_main.py
 # /// script
 # dependencies = ["pytest", "rich"]
 # ///
@@ -155,7 +156,8 @@ def test_complex_prompt(cli):
     prompt = (
         "https://example.com/img1.jpg https://example.com/img2.jpg "
         "a {red, blue} bird on a {branch, rock} "
-        f"--ar {ASPECT_WIDTH}:{ASPECT_HEIGHT} --stylize {STYLIZE_VALUE} --chaos {CHAOS_VALUE}"
+        f"--ar {ASPECT_WIDTH}:{ASPECT_HEIGHT} --stylize {STYLIZE_VALUE} "
+        f"--chaos {CHAOS_VALUE}"
     )
     with StringIO() as capture_stdout:
         sys.stdout = capture_stdout

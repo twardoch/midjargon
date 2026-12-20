@@ -41,10 +41,13 @@ def test_prompt_with_image():
     assert str(result.image_prompts[0]) == "https://example.com/image.jpg"
 
 
-def test_invalid_parameters():
-    """Test handling of invalid parameters."""
-    with pytest.raises(ValueError):
-        parse_midjargon_prompt("test --invalid value")
+def test_invalid_parameters() -> None:
+    """The model validates known ranges and preserves unknown options."""
+    with pytest.raises(ValueError, match="Invalid numeric value for chaos"):
+        parse_midjargon_prompt("test --chaos 101")
+    result = parse_midjargon_prompt("test --custom value")
+    assert result.extra_params == {"custom": "value"}
+    assert result.to_string() == "test --custom value"
 
 
 def test_permutation_expansion():
@@ -69,57 +72,37 @@ def test_escaped_permutations():
     assert "a blue bird" in results
 
 
-def test_weighted_prompts():
-    """Test handling of weighted prompts."""
-    prompt = "first prompt::0.7 second prompt::0.3"
-    results = expand_midjargon_input(prompt)
-
-    assert len(results) == 2
-    assert results[0].weight == 0.7
-    assert results[1].weight == 0.3
+def test_weighted_prompts() -> None:
+    """Weights belong to one multi-prompt, preserving their original precision."""
+    prompt = "first prompt::0.70 second prompt::0.3"
+    assert expand_midjargon_input(prompt) == [prompt]
+    assert parse_midjargon_prompt(prompt).text == prompt
 
 
-def test_combined_features():
-    """Test combination of multiple features."""
+def test_combined_features() -> None:
+    """Each permutation retains both weighted segments."""
     prompt = "a {red, blue} bird::0.6 a {green, yellow} tree::0.4"
     results = expand_midjargon_input(prompt)
-
     assert len(results) == 4
-    # Check first group
-    red_blue = [r for r in results if "bird" in r.prompt.text]
-    assert len(red_blue) == 2
-    assert all("bird" in r.prompt.text for r in red_blue)
-    assert all(r.weight == 0.6 for r in red_blue)
-
-    # Check second group
-    green_yellow = [r for r in results if "tree" in r.prompt.text]
-    assert len(green_yellow) == 2
-    assert all("tree" in r.prompt.text for r in green_yellow)
-    assert all(r.weight == 0.4 for r in green_yellow)
+    assert set(results) == {
+        f"a {bird} bird::0.6 a {tree} tree::0.4"
+        for bird in ("red", "blue")
+        for tree in ("green", "yellow")
+    }
 
 
-def test_style_reference():
-    """Test handling of style references."""
-    # Test with code
-    prompt = "test --sref p123456"
-    result = parse_midjargon_prompt(prompt)
-    assert result.style_reference
-    assert result.style_reference[0].code == "p123456"
-
-    # Test with URL
-    prompt = "test --sref https://example.com/style.jpg"
-    result = parse_midjargon_prompt(prompt)
-    assert result.style_reference
-    assert str(result.style_reference[0].url) == "https://example.com/style.jpg"
+def test_style_reference() -> None:
+    """Codes and URLs retain their exact strings in the model and JSON."""
+    refs = ["p123456", "00123", "https://example.com/style.jpg"]
+    result = parse_midjargon_prompt("test --sref " + " ".join(refs))
+    assert result.style_reference == refs
+    assert result.model_dump(mode="json")["style_reference"] == refs
 
 
-def test_character_reference():
-    """Test handling of character references."""
-    prompt = "test --cref https://example.com/char.jpg --cw 50"
-    result = parse_midjargon_prompt(prompt)
-
-    assert result.character_reference
-    assert str(result.character_reference[0].url) == "https://example.com/char.jpg"
+def test_character_reference() -> None:
+    url = "https://example.com/char.jpg"
+    result = parse_midjargon_prompt(f"test --cref {url} --cw 50")
+    assert result.character_reference == [url]
     assert result.character_weight == 50
 
 
