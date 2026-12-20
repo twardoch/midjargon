@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-20
+
+- Preserve literal CLI prompts, including bare alternatives, and expand nested
+  groups without losing escaped commas or braces.
+- Keep valid options around incomplete groups in the flat parser. Reject
+  non-finite numeric values and report unsupported typed model versions.
+- Preserve leading images, versions, explicit defaults, personalization,
+  exclusions, flags and repeated references when rendering prompts.
+  Include image URLs and weights in variant JSON.
+
 ## [2.2.7] - 2026-12-20
 
 - Restored the importable core converter and public exports. The CLI and
@@ -76,4 +86,4 @@ The project underwent rapid development with versions 1.5.0 through 1.8.1, focus
 - Bug fixes and stability improvements
 
 [2.2.0]: https://github.com/twardoch/midjargon/releases/tag/v2.2.0
-[unreleased]: https://github.com/twardoch/midjargon/compare/v2.2.7...HEAD
+[unreleased]: https://github.com/twardoch/midjargon/compare/v2.3.0...HEAD

@@ -52,9 +52,12 @@ assert row == {
   `--cref` belongs to the corresponding reference list.
 - The parser normalizes whitespace and expands aliases such as `--ar` to
   `aspect`. It converts numeric settings such as style weight to numbers.
-- The flat parser accepts unknown parameter names. A malformed parameter
-  can cause the parser to discard the whole parameter section. Keep the
-  original input when you need an exact record.
+- The flat parser keeps unknown options and skips incomplete groups.
+  For example, `kite --sw --sref 001 --raw` keeps the style reference and
+  flag. For strict group parsing use `midjargon.core.parameters.parse_parameters`.
+- Numeric settings reject non-finite numbers such as `NaN` and `1e9999`.
+  The flat parser keeps unrecognised strings. The typed model rejects
+  unsupported versions such as `--v 6.9`.
 
 ## Python model
 
@@ -65,6 +68,10 @@ model = parse_midjargon_prompt("a kite --ar 3:2 --stylize 100")
 assert model.text == "a kite"
 assert model.parameters.aspect == "3:2"
 assert model.parameters.stylize == 100
+
+prompt = "https://example.org/a.jpg kite --niji 6 --sref 001 --sref 2 --raw"
+model = parse_midjargon_prompt(prompt)
+assert parse_midjargon_prompt(model.to_string()) == model
 ```
 
 For a JSON representation of engine fields, use the [CLI](../README.md).

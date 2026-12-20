@@ -1,6 +1,8 @@
 # this_file: tests/core/test_parser.py
 """Tests for prompt parsing functionality."""
 
+import pytest
+
 from midjargon.core.parser import parse_midjargon_prompt_to_dict
 
 # Test constants
@@ -121,3 +123,28 @@ def test_style_references_directly_after_image() -> None:
         "style_reference": ["123"],
         "style_weight": 100,
     }
+
+
+@pytest.mark.parametrize("broken", ["--sw", "--", "--s 1 extra", "--no", "--cref"])
+def test_flat_parser_skips_only_the_incomplete_option(broken: str) -> None:
+    result = parse_midjargon_prompt_to_dict(
+        f'cat --tile --sref 001 {broken} --sref "a b" --raw --q 0.5'
+    )
+    assert result == {
+        "text": "cat",
+        "images": [],
+        "tile": None,
+        "style_reference": ["001", "a b"],
+        "raw": None,
+        "quality": 0.5,
+    }
+
+
+@pytest.mark.parametrize("value", ["NaN", "inf", "-Infinity", "1e9999"])
+def test_flat_parser_rejects_nonfinite_numbers(value: str) -> None:
+    with pytest.raises(ValueError, match="Invalid numeric value for style_weight"):
+        parse_midjargon_prompt_to_dict(f"cat --sref 123 --sw {value}")
+
+
+def test_flat_parser_preserves_nonnumeric_strings() -> None:
+    assert parse_midjargon_prompt_to_dict("cat --sw custom")["style_weight"] == "custom"

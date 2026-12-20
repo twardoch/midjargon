@@ -1,260 +1,95 @@
 #!/usr/bin/env python3
 # this_file: src/midjargon/core/permutations.py
-"""
-Handles expansion of permutation expressions in Midjourney prompts.
-Supports nested permutations and proper spacing handling.
-"""
+"""Expand nested permutation groups in Midjourney prompts."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import re
 
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+# Consume paired backslashes together so the following delimiter stays active.
+_TOKEN = re.compile(r"\\[\\{},]|[{},]")
 
-    from midjargon.core.type_defs import MidjargonList
 
-# Constants
-ESCAPE_SEQUENCE_LENGTH = 2  # Length of escape sequence: backslash + character
+def _unescape(text: str) -> str:
+    """Only unescape punctuation after all group boundaries are resolved."""
+    return _TOKEN.sub(lambda m: m[0] if m[0] == r"\\" else m[0][-1], text)
+
+
+def _first_group(text: str) -> tuple[str, list[str], str] | None:
+    """Return the first complete outer group. Keep unmatched braces literal."""
+    depth = 0
+    options = []
+    for token in _TOKEN.finditer(text):
+        if token[0] == "{":
+            if depth == 0:
+                opening = token.start()
+                start = token.end()
+            depth += 1
+        elif token[0] == "}" and depth:
+            depth -= 1
+            if depth == 0:
+                options.append(text[start : token.start()].strip())
+                return text[:opening], options, text[token.end() :]
+        elif token[0] == "," and depth == 1:
+            options.append(text[start : token.start()].strip())
+            start = token.end()
+    return None
 
 
 def split_options(text: str) -> list[str]:
-    """
-    Split permutation options handling escaped commas and nested braces.
-
-    Args:
-        text: Text inside {} brackets containing comma-separated options.
-
-    Returns:
-        List of individual options with escaped characters unescaped.
-    """
-    options = []
-    current = []
-    i = 0
-    depth = 0  # Track nested braces
-
-    while i < len(text):
-        if text[i] == "\\" and i + 1 < len(text):
-            # Keep escaped characters as-is
-            if text[i + 1] in (",", "{", "}"):
-                current.append(text[i + 1])
-            else:
-                current.extend([text[i], text[i + 1]])
-            i += ESCAPE_SEQUENCE_LENGTH
-        elif text[i] == "{":
-            depth += 1
-            current.append(text[i])
-            i += 1
-        elif text[i] == "}":
-            depth -= 1
-            current.append(text[i])
-            i += 1
-        elif text[i] == "," and depth == 0:
-            # Add current option after stripping whitespace
-            opt = "".join(current).strip()
-            if opt or not options:  # Include empty options
-                options.append(opt)
-            current = []
-            i += 1
-        else:
-            current.append(text[i])
-            i += 1
-
-    # Add the last option after stripping whitespace
-    if current or not options:
-        opt = "".join(current).strip()
-        options.append(opt)
-
-    return options
-
-
-def _find_matching_brace(text: str, start: int) -> int:
-    """
-    Find the matching closing brace for an opening brace.
-
-    Args:
-        text: Text to search in.
-        start: Starting position of opening brace.
-
-    Returns:
-        Position of matching closing brace.
-
-    Raises:
-        ValueError: If no matching brace is found.
-    """
-    depth = 1  # Start at 1 since we're starting at an opening brace
-    pos = start + 1
-    while pos < len(text):
-        # Check for escaped braces
-        if text[pos - 1] == "\\" and text[pos] in {"{", "}"}:
-            pos += 1
-            continue
-        if text[pos] == "{" and (pos == 0 or text[pos - 1] != "\\"):
-            depth += 1
-        elif text[pos] == "}" and (pos == 0 or text[pos - 1] != "\\"):
-            depth -= 1
-            if depth == 0:
-                return pos
-        pos += 1
-    # If we reach here, treat unmatched braces as literal text
-    return start
-
-
-def _extract_options(text: str, start: int, end: int) -> list[str]:
-    """
-    Extract options from a permutation group.
-
-    Args:
-        text: Full text containing permutation.
-        start: Start index of opening brace.
-        end: End index of closing brace.
-
-    Returns:
-        List of extracted options.
-    """
-    # Extract text between braces
-    inner_text = text[start + 1 : end]
-    return split_options(inner_text)
+    """Split unwrapped options, respecting nested braces and escaped commas."""
+    group = _first_group("{" + text + "}")
+    if not group or group[2]:
+        return [_unescape(text.strip())]
+    return [_unescape(option) for option in group[1]]
 
 
 def _format_part(before: str, option: str, after: str) -> str:
-    """
-    Format a part of the expanded text with proper spacing.
-
-    Args:
-        before: Text before the permutation.
-        option: The current option being formatted.
-        after: Text after the permutation.
-
-    Returns:
-        Formatted text with proper spacing.
-    """
-    # Handle empty option: strip one surrounding space on each side so that
-    # "a {} bird" → "a bird" (not "a  bird"), while
-    # "smooth edges {, --p} --s 75" → "smooth edges --s 75" (not "smooth edges--s 75").
+    """Preserve word boundaries when an optional word or parameter is omitted."""
     if not option:
-        b = before[:-1] if before.endswith(" ") else before
-        a = after[1:] if after.startswith(" ") else after
-        if b and a:
-            return b + " " + a
-        return b + a
-
-    # Add proper spacing
-    before_spaced, after_spaced = _add_spacing(before, after)
-    return before_spaced + option + after_spaced
-
-
-def _add_spacing(before: str, after: str) -> tuple[str, str]:
-    """
-    Add spacing between words if needed.
-
-    Args:
-        before: Text before permutation.
-        after: Text after permutation.
-
-    Returns:
-        Tuple of (before, after) with proper spacing added.
-    """
+        before = before.removesuffix(" ")
+        after = after.removeprefix(" ")
+        return before + (" " if before and after else "") + after
     if before and before[-1].isalnum():
-        before = before + " "
+        before += " "
     if after and after[0].isalnum():
         after = " " + after
-    return before, after
-
-
-def _expand_nested(options: Sequence[str]) -> MidjargonList:
-    """
-    Recursively expand any nested permutations in options.
-
-    Args:
-        options: List of options that may contain nested permutations.
-
-    Returns:
-        List of fully expanded options.
-    """
-    return [
-        expanded_opt
-        for opt in options
-        for expanded_opt in (expand_single(opt) if "{" in opt else [opt])
-    ]
+    return before + option + after
 
 
 def expand_single(text: str) -> list[str]:
-    """
-    Expand a single level of permutations in text.
-
-    Args:
-        text: Text to expand.
-
-    Returns:
-        List of expanded texts.
-    """
-    # Find first unescaped opening brace
-    i = 0
-    while i < len(text):
-        if text[i] == "{" and (i == 0 or text[i - 1] != "\\"):
-            break
-        i += 1
-    else:
-        # No unescaped opening brace found
+    """Expand only the first group, including nested groups in its options."""
+    group = _first_group(text)
+    if not group:
         return [text]
-
-    # Find matching closing brace
-    j = _find_matching_brace(text, i)
-    if j == i:  # No matching brace found, treat as literal
-        return [text]
-
-    # Extract and process options
-    options = _extract_options(text, i, j)
-    if not options:  # Empty permutation
-        return [_format_part(text[:i], "", text[j + 1 :])]
-
-    # Generate permutations
-    prefix = text[:i]
-    suffix = text[j + 1 :]
-
-    # Handle nested permutations
-    expanded_options = []
-    for opt in options:
-        if opt == "":  # Handle empty option
-            expanded_options.append("")
-        elif "{" in opt:
-            expanded = expand_text(opt)
-            expanded_options.extend(expanded)
-        else:
-            expanded_options.append(opt)
-
-    # Format each option with proper spacing
-    return [_format_part(prefix, opt, suffix) for opt in expanded_options]
+    before, options, after = group
+    return [
+        _format_part(before, variant, after)
+        for option in options
+        for variant in expand_permutations(option)
+    ]
 
 
-def expand_text(text: str) -> MidjargonList:
-    """
-    Expand all permutations in text into separate complete prompts.
-
-    Args:
-        text: Text containing permutations in {} brackets.
-
-    Returns:
-        List of expanded variations with all permutations resolved.
-    """
-    expanded = [text] if text else [""]
-    max_iterations = 100  # Safety limit to prevent infinite loops
-    iterations = 0
-
-    while any("{" in t for t in expanded):
-        next_level = []
-        for t in expanded:
-            next_level.extend(expand_single(t))
-
-        # If no changes were made or we hit the iteration limit, break
-        if set(next_level) == set(expanded) or iterations >= max_iterations:
-            break
-
-        expanded = next_level
-        iterations += 1
-
+def expand_text(text: str) -> list[str]:
+    """Expand groups in input order without reinterpreting escaped delimiters."""
+    pending = [text]
+    expanded = []
+    while pending:
+        current = pending.pop()
+        group = _first_group(current)
+        if not group:
+            expanded.append(_unescape(current))
+            continue
+        before, options, after = group
+        pending.extend(
+            _format_part(before, option, after) for option in reversed(options)
+        )
     return expanded
+
+
+def expand_permutations(text: str) -> list[str]:
+    """Return all variants with literal braces and commas unescaped."""
+    return expand_text(text)
 
 
 def split_permutation_options(text: str) -> list[str]:
@@ -296,61 +131,3 @@ def split_permutation_options(text: str) -> list[str]:
         return [""]
 
     return options
-
-
-def _handle_escaped_char(text: str, pos: int, result: list[str]) -> int:
-    """Handle escaped characters in the text."""
-    for i in range(len(result)):
-        result[i] += text[pos]
-    return pos + 1
-
-
-def _handle_permutation(
-    text: str, pos: int, result: list[str]
-) -> tuple[list[str], int]:
-    """Handle permutation expansion at the current position."""
-    try:
-        end = _find_matching_brace(text, pos)
-        prefix = result[:]
-        options = split_permutation_options(text[pos + 1 : end])
-        new_result = [p + opt for p in prefix for opt in options]
-        return new_result, end + 1
-    except ValueError:
-        # If no matching brace is found, treat as literal text
-        for i in range(len(result)):
-            result[i] += text[pos]
-        return result, pos + 1
-
-
-def _handle_literal_char(text: str, pos: int, result: list[str]) -> None:
-    """Handle literal character in the text."""
-    for i in range(len(result)):
-        result[i] += text[pos]
-
-
-def _unescape(text: str) -> str:
-    """Remove escape characters before special chars: \\{ \\} \\,  →  { } ,"""
-    result: list[str] = []
-    i = 0
-    while i < len(text):
-        if text[i] == "\\" and i + 1 < len(text) and text[i + 1] in ("{", "}", ","):
-            result.append(text[i + 1])
-            i += 2
-        else:
-            result.append(text[i])
-            i += 1
-    return "".join(result)
-
-
-def expand_permutations(text: str) -> list[str]:
-    """
-    Expand all permutations in a text string and unescape special characters.
-
-    Args:
-        text: Text to expand (may contain \\{, \\}, \\, escape sequences).
-
-    Returns:
-        List of expanded, unescaped texts.
-    """
-    expanded = expand_text(text)
-    return [_unescape(t) for t in expanded]

@@ -61,7 +61,7 @@ def _validate_range(name: str, value: int | float) -> None:
     if name not in _PARAM_RANGES:
         return
     lo, hi = _PARAM_RANGES[name]
-    if value < lo or value > hi:
+    if not lo <= value <= hi:
         raise ValueError(f"Invalid numeric value for {name}: {value}")
 
 
@@ -168,7 +168,7 @@ class MidjourneyParser:
         elif "version" in d:
             v_raw = d.pop("version")
             if v_raw is not None:
-                params["version"] = str(v_raw)
+                params["version"] = v_raw if isinstance(v_raw, str) else str(v_raw)
 
         # --- style --------------------------------------------------------
         if "style" in d:
@@ -220,17 +220,19 @@ class MidjourneyParser:
                 d.pop("personalization")
             )
 
-        # --- character_reference ------------------------------------------
-        if "character_reference" in d:
-            cref_raw = d.pop("character_reference")
-            refs = cref_raw if isinstance(cref_raw, list) else [cref_raw]
-            params["character_reference"] = [str(r) for r in refs if r is not None]
+        if "no" in d:
+            exclusions = d.pop("no")
+            if isinstance(exclusions, str):
+                exclusions = [
+                    item.strip() for item in exclusions.split(",") if item.strip()
+                ]
+            params["no"] = exclusions
 
-        # --- style_reference ----------------------------------------------
-        if "style_reference" in d:
-            sref_raw = d.pop("style_reference")
-            refs = sref_raw if isinstance(sref_raw, list) else [sref_raw]
-            params["style_reference"] = [str(r) for r in refs if r is not None]
+        for field in ("character_reference", "style_reference"):
+            if field in d:
+                raw = d.pop(field)
+                refs = raw if isinstance(raw, list) else [raw]
+                params[field] = [str(r) for r in refs if r is not None]
 
         # --- everything remaining goes to extra_params --------------------
         params["extra_params"] = {

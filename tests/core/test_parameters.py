@@ -280,3 +280,11 @@ def test_niji_version_handling():
     # Ensure no 'v' prefix is added
     version = str(params["version"])  # Convert to string to use startswith
     assert not version.startswith("v")
+
+
+@pytest.mark.parametrize("broken", ["--sw", "--", "--q 1 extra", "--cref"])
+def test_incomplete_option_between_valid_options_is_strict_by_default(
+    broken: str,
+) -> None:
+    with pytest.raises(ValueError):
+        parse_parameters(f"--raw {broken} --sref 001")

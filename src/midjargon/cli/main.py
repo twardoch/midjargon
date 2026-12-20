@@ -80,6 +80,7 @@ def to_fal_dicts(prompt: str) -> list[dict[str, Any]]:
 class MidjargonCLI:
     """Midjargon CLI — parse and convert Midjourney-style prompts."""
 
+    @fire.decorators.SetParseFn(str, "prompt")
     def perm(
         self,
         prompt: str,
@@ -111,6 +112,7 @@ class MidjargonCLI:
             else:
                 _handle_error(console, error)
 
+    @fire.decorators.SetParseFn(str, "prompt")
     def json(
         self,
         prompt: str,
@@ -149,6 +151,7 @@ class MidjargonCLI:
             else:
                 _handle_error(console, error)
 
+    @fire.decorators.SetParseFn(str, "prompt")
     def mj(
         self,
         prompt: str,
@@ -183,6 +186,7 @@ class MidjargonCLI:
             else:
                 _handle_error(console, error)
 
+    @fire.decorators.SetParseFn(str, "prompt")
     def fal(
         self,
         prompt: str,

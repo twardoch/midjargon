@@ -22,29 +22,18 @@ def format_json_output(
     if not variants:
         return {}
 
-    # For single variants without weights, return simple format
-    if len(variants) == 1 and variants[0].weight == 1.0:
-        variant = variants[0].prompt
-        result = {
-            "text": variant.text,
-            "images": [str(img.url) for img in variant.images],
-            "parameters": variant.parameters.model_dump(exclude_none=True),
-        }
-        if include_parsed:
-            result["parsed"] = variant.model_dump(exclude_none=True)
-        return result
-
-    # For multiple variants or weighted variants, return array format
     results = []
     for variant in variants:
         prompt = variant.prompt
-        result = {
+        result: dict[str, Any] = {
             "text": prompt.text,
-            "images": [str(img.url) for img in prompt.images],
-            "parameters": prompt.parameters.model_dump(exclude_none=True),
-            "weight": variant.weight,
+            "images": [img.url for img in prompt.image_prompts],
+            "parameters": prompt.parameters.model_dump(mode="json", exclude_none=True),
         }
         if include_parsed:
-            result["parsed"] = prompt.model_dump(exclude_none=True)
+            result["parsed"] = prompt.model_dump(mode="json", exclude_none=True)
+        if len(variants) == 1 and variant.weight == 1.0:
+            return result
+        result["weight"] = variant.weight
         results.append(result)
     return {"variants": results}

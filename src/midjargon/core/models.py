@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shlex
 from enum import Enum
 from typing import Any, TypeVar
 
@@ -26,38 +27,11 @@ class MidjourneyVersion(str, Enum):
 
     @classmethod
     def _missing_(cls, value: Any) -> MidjourneyVersion | None:
-        """Handle missing values by trying to normalize the input."""
-        try:
-            value = str(value).lower().strip()
-
-            # Handle numeric versions (e.g., 4, 5, 5.2)
-            if value.replace(".", "").isdigit():
-                value = f"v{value}"
-
-            # Handle v prefix
-            if not value.startswith("v") and not value.startswith("niji"):
-                value = f"v{value}"
-
-            # Try exact match
-            for member in cls:
-                if member.value == value:
-                    return member
-
-            # Try prefix match for v* versions
-            if value.startswith("v"):
-                base_version = value.split(".")[0]
-                latest_version = None
-                for member in cls:
-                    if member.value.startswith(base_version) and (
-                        latest_version is None or member.value > latest_version.value
-                    ):
-                        latest_version = member
-                if latest_version:
-                    return latest_version
-
-            return None
-        except Exception:
-            return None
+        """Accept numeric spelling without substituting a different model."""
+        normalized = str(value).strip().lower()
+        if normalized[:1].isdigit():
+            normalized = f"v{normalized}"
+        return next((m for m in cls if m.value == normalized), None)
 
 
 class StyleMode(str, Enum):
@@ -119,6 +93,18 @@ class StyleReference(BaseModel):
             msg = "At least one of url or code must be provided"
             raise ValueError(msg)
         return data
+
+
+def _option_value(value: object) -> str:
+    """Keep whitespace inside one parameter token when parsing again."""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    text = str(value)
+    if '"' in text:
+        return shlex.quote(text)
+    if "'" in text or any(char.isspace() for char in text):
+        return f'"{text}"'
+    return text
 
 
 class MidjourneyParameters(BaseModel):
@@ -226,23 +212,24 @@ class MidjourneyParameters(BaseModel):
         parts = []
 
         if self.version:
-            parts.append(f"--v {self.version}")
+            version = self.version.removeprefix("v")
+            if version.startswith("niji"):
+                parts.append(f"--niji {version[4:].strip()}".rstrip())
+            else:
+                parts.append(f"--v {version}")
         if self.style:
             parts.append(f"--style {self.style.value}")
-        if self.stylize is not None and self.stylize != 100.0:
-            parts.append(f"--s {self.stylize}")
-        if self.chaos is not None and self.chaos > 0:
-            parts.append(f"--c {self.chaos}")
-        if self.weird is not None and self.weird > 0:
-            parts.append(f"--weird {self.weird}")
-        if self.seed is not None:
-            parts.append(f"--seed {self.seed}")
-        if self.image_weight is not None:
-            parts.append(f"--iw {self.image_weight}")
-        if self.stop is not None:
-            parts.append(f"--stop {self.stop}")
-        if self.aspect:
-            parts.append(f"--ar {self.aspect}")
+        for key, value in (
+            ("s", self.stylize),
+            ("c", self.chaos),
+            ("weird", self.weird),
+            ("seed", self.seed),
+            ("iw", self.image_weight),
+            ("stop", self.stop),
+            ("ar", self.aspect),
+        ):
+            if value is not None:
+                parts.append(f"--{key} {_option_value(value)}")
         return parts
 
     def _reference_options(self) -> list[str]:
@@ -253,15 +240,19 @@ class MidjourneyParameters(BaseModel):
             parts.append("--turbo")
         if self.relax:
             parts.append("--relax")
-        if self.no:
-            parts.append(f"--no {','.join(self.no)}")
-        parts.extend(f"--cref {ref}" for ref in self.character_reference)
-        parts.extend(f"--sref {ref}" for ref in self.style_reference)
-        if self.character_weight is not None and self.character_weight != 100.0:
-            parts.append(f"--cw {self.character_weight}")
+        exclusions = self.no + ([self.negative_prompt] if self.negative_prompt else [])
+        if exclusions:
+            text = ",".join(exclusions)
+            if "'" in text or '"' in text:
+                text = _option_value(text)
+            parts.append(f"--no {text}")
+        parts.extend(f"--cref {_option_value(ref)}" for ref in self.character_reference)
+        parts.extend(f"--sref {_option_value(ref)}" for ref in self.style_reference)
+        if self.character_weight is not None:
+            parts.append(f"--cw {_option_value(self.character_weight)}")
         if self.style_weight is not None:
-            parts.append(f"--sw {self.style_weight}")
-        if self.style_version is not None and self.style_version != 2:
+            parts.append(f"--sw {_option_value(self.style_weight)}")
+        if self.style_version is not None:
             parts.append(f"--sv {self.style_version}")
         return parts
 
@@ -270,17 +261,17 @@ class MidjourneyParameters(BaseModel):
         parts = self._render_options() + self._reference_options()
         if self.repeat is not None:
             parts.append(f"--r {self.repeat}")
-        if self.personalization:
+        if self.personalization is True:
             parts.append("--p")
-        if self.quality is not None and self.quality != 1.0:
-            parts.append(f"--q {self.quality}")
-        if self.negative_prompt:
-            parts.append(f"--no {self.negative_prompt}")
+        elif self.personalization:
+            parts.append(f"--p {' '.join(map(_option_value, self.personalization))}")
+        if self.quality is not None:
+            parts.append(f"--q {_option_value(self.quality)}")
         for key, value in self.extra_params.items():
-            if value is True:
+            if value is True or value is None:
                 parts.append(f"--{key}")
             elif value is not False:
-                parts.append(f"--{key} {value}")
+                parts.append(f"--{key} {_option_value(value)}")
 
         return " ".join(parts)
 
@@ -295,9 +286,8 @@ class MidjourneyPrompt(BaseModel):
 
     def __str__(self) -> str:
         """Convert to string format."""
-        parts = [self.text]
-        for img in self.image_prompts:
-            parts.append(str(img))
+        parts = [img.url for img in self.image_prompts]
+        parts.append(self.text)
         param_str = self.parameters.to_string()
         if param_str:
             parts.append(param_str)

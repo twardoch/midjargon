@@ -86,12 +86,26 @@ def _group_parameters(raw: str) -> list[tuple[str, list[str]]]:
     groups: list[tuple[str, list[str]]] = []
     for token in _tokenize(raw):
         if token.startswith("--"):
-            if token == "--":
-                raise ValueError("Empty parameter name")
             groups.append((token[2:], []))
         else:
             groups[-1][1].append(token)
     return groups
+
+
+def _parameter_error(name: str, expanded: str, values: list[str]) -> str | None:
+    if not name:
+        return "Empty parameter name"
+    if (
+        not values
+        and expanded not in FLAG_PARAMS
+        and expanded not in {"niji", "personalization"}
+    ):
+        return f"Missing value for parameter: {name}"
+    if expanded not in MULTI_VALUE_PARAMS and expanded != "no":
+        limit = 0 if expanded in FLAG_PARAMS else 1
+        if len(values) > limit:
+            return f"Parameter name cannot start with dash: {values[limit]}"
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -99,11 +113,12 @@ def _group_parameters(raw: str) -> list[tuple[str, list[str]]]:
 # ---------------------------------------------------------------------------
 
 
-def parse_parameters(param_str: str) -> ParamDict:
+def parse_parameters(param_str: str, *, strict: bool = True) -> ParamDict:
     """Parse a ``--key [value …]`` parameter string into a dict.
 
     Args:
         param_str: Raw parameter string, e.g. ``"--ar 16:9 --stylize 100"``.
+        strict: Raise on malformed options. If false, skip just those options.
 
     Returns:
         Ordered dict mapping canonical parameter names to their values.
@@ -119,12 +134,10 @@ def parse_parameters(param_str: str) -> ParamDict:
     params: ParamDict = {}
     for name, values in _group_parameters(param_str.strip()):
         expanded = PARAMETER_ALIASES.get(name, name)
-        if expanded not in MULTI_VALUE_PARAMS and expanded != "no":
-            limit = 0 if expanded in FLAG_PARAMS else 1
-            if len(values) > limit:
-                raise ValueError(
-                    f"Parameter name cannot start with dash: {values[limit]}"
-                )
+        if error := _parameter_error(name, expanded, values):
+            if strict:
+                raise ValueError(error)
+            continue
 
         if name == "niji":
             params["version"] = f"niji {values[0]}" if values else "niji"
@@ -136,8 +149,6 @@ def parse_parameters(param_str: str) -> ParamDict:
             refs = params.setdefault(expanded, [])
             assert isinstance(refs, list)
             refs.extend(values)
-        elif not values:
-            raise ValueError(f"Missing value for parameter: {name}")
         else:
             params[expanded] = " ".join(values)
     return params

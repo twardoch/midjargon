@@ -10,7 +10,7 @@ run locally. They never submit a generation job or fetch the images you name.
 
 ## Install
 
-Midjargon 2.2.7 requires Python 3.10 or later. To install this checkout in a
+Midjargon 2.3.0 requires Python 3.10 or later. To install this checkout in a
 virtual environment, run these commands from the repository root.
 
 ```sh
@@ -35,6 +35,10 @@ midjargon perm 'a {red,blue} kite' --json_output
 ```json
 ["a red kite", "a blue kite"]
 ```
+
+A prompt can consist entirely of alternatives. For example,
+`midjargon perm '{one,two}' --json_output` prints `["one", "two"]`.
+Prompts such as `001` and `True` also stay literal.
 
 Each additional group multiplies the number of variants. Two colours and
 three materials give six prompts. Use `\,` to keep a comma inside an option.

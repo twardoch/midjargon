@@ -11,7 +11,8 @@ responsibility).
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from math import isfinite
+from typing import TYPE_CHECKING
 
 from midjargon.core.parameters import parse_parameters
 from midjargon.core.type_defs import MidjargonDict
@@ -38,8 +39,6 @@ _NUMERIC_PARAMS: frozenset[str] = frozenset(
     }
 )
 
-_SEED_SPECIAL = frozenset({"random", "none"})
-
 
 def _is_url(s: str) -> bool:
     return s.startswith(("http://", "https://"))
@@ -59,8 +58,13 @@ def _extract_images(prompt: str) -> tuple[list[str], str]:
     return urls, " ".join(parts[idx:])
 
 
-def _convert_numeric(value: str) -> int | float:
-    f = float(value)
+def _convert_numeric(key: str, value: str) -> int | float | str:
+    try:
+        f = float(value)
+    except ValueError:
+        return value
+    if not isfinite(f):
+        raise ValueError(f"Invalid numeric value for {key}: {value}")
     return int(f) if f.is_integer() else f
 
 
@@ -102,27 +106,14 @@ def parse_midjargon_prompt_to_dict(prompt: str) -> MidjargonDict:
     text = " ".join(text_raw.split())
 
     # 4. Parse raw parameters
-    raw_params: dict[str, Any] = {}
-    if param_str:
-        try:
-            raw_params = parse_parameters(param_str)
-        except ValueError:
-            # Tolerate unparseable param sections; store nothing
-            raw_params = {}
+    raw_params = parse_parameters(param_str, strict=False)
 
     # 5. Build output dict, converting numeric strings
     result: MidjargonDict = {"text": text, "images": images}
 
     for key, value in raw_params.items():
-        if (
-            isinstance(value, str)
-            and key in _NUMERIC_PARAMS
-            and value not in _SEED_SPECIAL
-        ):
-            try:
-                result[key] = _convert_numeric(value)
-            except (ValueError, TypeError):
-                result[key] = value
+        if isinstance(value, str) and key in _NUMERIC_PARAMS:
+            result[key] = _convert_numeric(key, value)
         else:
             result[key] = value
 
